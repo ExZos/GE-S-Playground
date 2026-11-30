@@ -4,10 +4,14 @@ extends Control
 @onready var settings_button: Button = $VBoxContainer/SettingsButton
 @onready var exit_button: Button = $VBoxContainer/ExitButton
 
+@onready var confirmation_modal: ConfirmationModal = $ConfirmationModal
+
 func _ready() -> void:
 	play_button.button_up.connect(_go_to_gameplay)
 	settings_button.button_up.connect(_go_to_settings)
 	exit_button.button_up.connect(_exit_game)
+	
+	confirmation_modal.init(EventBus.exit_game_requested.emit)
 
 func _exit_tree() -> void:
 	if play_button.button_up.is_connected(_go_to_gameplay):
@@ -20,10 +24,13 @@ func _exit_tree() -> void:
 		exit_button.button_up.disconnect(_exit_game)
 
 func _go_to_gameplay() -> void:
-	EventBus.screen_change_requested.emit(RegistryKeys.Screens.GAMEPLAY_SCREEN)
+	if play_button.is_hovered():
+		EventBus.screen_change_requested.emit(RegistryKeys.Screens.GAMEPLAY_SCREEN)
 
 func _go_to_settings() -> void:
-	print("TODO: go to settings")
+	if settings_button.is_hovered():
+		print("TODO: go to settings")
 
 func _exit_game() -> void:
-	EventBus.exit_game_requested.emit()
+	if exit_button.is_hovered():
+		confirmation_modal.show()

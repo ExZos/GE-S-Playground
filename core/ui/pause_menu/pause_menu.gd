@@ -27,7 +27,9 @@ func init(_is_paused) -> void:
 	main_menu_button.button_up.connect(_go_to_main_menu)
 
 func _unpause() -> void:
-	GameplayEventBus.current.unpause_requested.emit()
+	if resume_button.is_hovered():
+		GameplayEventBus.current.unpause_requested.emit()
 
 func _go_to_main_menu() -> void:
-	GameplayEventBus.current.go_to_main_menu_requested.emit()
+	if main_menu_button.is_hovered():
+		GameplayEventBus.current.go_to_main_menu_requested.emit()
