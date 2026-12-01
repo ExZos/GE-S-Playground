@@ -46,3 +46,4 @@ layout_mode = 1
 title_text = "Exit game?"
 cancel_text = "Stay"
 confirm_text = "Exit"
+confirm_button_type_variation = &"DangerButton"

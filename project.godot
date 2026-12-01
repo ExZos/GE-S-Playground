@@ -20,6 +20,10 @@ config/icon="res://assets/icon.svg"
 EventBus="*uid://crx6d2bwcy6fj"
 MainRegistry="*uid://dboyslwsdvy8w"
 
+[gui]
+
+theme/custom="uid://blmpnqkmrx2qs"
+
 [input]
 
 move_up={

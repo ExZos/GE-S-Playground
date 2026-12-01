@@ -1,6 +1,5 @@
 extends Control
 
-# TODO: proper modal look
 class_name ConfirmationModal
 
 @onready var overlay: ColorRect = $Overlay
@@ -11,6 +10,9 @@ class_name ConfirmationModal
 @export var title_text: String = "Are you sure?"
 @export var cancel_text: String = "Cancel"
 @export var confirm_text: String = "Confirm"
+
+@export var cancel_button_type_variation: StringName = &"FlatButton"
+@export var confirm_button_type_variation: StringName = &""
 
 var confirm_callback: Callable
 
@@ -24,6 +26,13 @@ func _ready() -> void:
 	overlay.gui_input.connect(_on_overlay_gui_input)
 	cancel_button.button_up.connect(_cancel)
 	confirm_button.button_up.connect(_confirm)
+	
+	cancel_button.theme_type_variation = cancel_button_type_variation
+	confirm_button.theme_type_variation = confirm_button_type_variation
+	
+	var max_button_size: Vector2 = cancel_button.get_minimum_size().max(confirm_button.get_minimum_size())
+	cancel_button.custom_minimum_size = max_button_size
+	confirm_button.custom_minimum_size = max_button_size
 
 func _exit_tree() -> void:
 	if overlay.gui_input.is_connected(_on_overlay_gui_input):

@@ -9,6 +9,9 @@ static var current: GameplayEventBus
 signal unpause_requested()
 
 @warning_ignore("unused_signal")
+signal go_to_level_select_requested()
+
+@warning_ignore("unused_signal")
 signal go_to_main_menu_requested()
 
 # --- VFX signals

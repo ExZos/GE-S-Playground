@@ -3,8 +3,9 @@ class_name RegistryKeys
 
 class Screens:
 	const GAMEPLAY_SCREEN: StringName = &"gameplay_screen"
+	const LEVEL_SELECT_SCREEN: StringName = &"level_select_screen"
 	const MAIN_MENU_SCREEN: StringName = &"main_menu_screen"
-	const LIST: PackedStringArray = [GAMEPLAY_SCREEN,MAIN_MENU_SCREEN]
+	const LIST: PackedStringArray = [GAMEPLAY_SCREEN,LEVEL_SELECT_SCREEN,MAIN_MENU_SCREEN]
 
 class Projectiles:
 	const SENSOR_PROJECTILE: StringName = &"sensor_projectile"

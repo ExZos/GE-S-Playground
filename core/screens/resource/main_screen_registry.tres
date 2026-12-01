@@ -4,5 +4,5 @@
 
 [resource]
 script = ExtResource("1_cn4t2")
-preload_types = Array[StringName]([&"main_menu_screen", &"gameplay_screen"])
+preload_types = Array[StringName]([&"main_menu_screen", &"level_select_screen", &"gameplay_screen"])
 metadata/_custom_type_script = "uid://b5qbywmc4betk"

@@ -53,6 +53,11 @@ layout_mode = 2
 size_flags_horizontal = 4
 text = "Resume"
 
+[node name="LevelSelectButton" type="Button" parent="MenuContainer/ButtonContainer" unique_id=276171715]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Level Select"
+
 [node name="MainMenuButton" type="Button" parent="MenuContainer/ButtonContainer" unique_id=1819623209]
 layout_mode = 2
 size_flags_horizontal = 4

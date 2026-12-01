@@ -61,7 +61,9 @@ func _physics_process(_delta: float) -> void:
 	var just_pressed_mask: int = input_mask & ~_prev_input_mask
 	
 	# TODO: have a separate node handle this?
-	if just_pressed_mask & InputConstants.Bit.GO_TO_MAIN_MENU:
+	if just_pressed_mask & InputConstants.Bit.GO_TO_LEVEL_SELECT:
+		EventBus.screen_change_requested.emit(RegistryKeys.Screens.LEVEL_SELECT_SCREEN)
+	elif just_pressed_mask & InputConstants.Bit.GO_TO_MAIN_MENU:
 		EventBus.screen_change_requested.emit(RegistryKeys.Screens.MAIN_MENU_SCREEN)
 	elif just_pressed_mask & InputConstants.Bit.PAUSE:
 		is_paused = !is_paused  

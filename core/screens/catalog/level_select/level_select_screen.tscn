@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://p26sxsubr1eg"]
+
+[ext_resource type="Script" uid="uid://bjqlt6fx82ne3" path="res://core/screens/catalog/level_select/level_select_screen.gd" id="1_af4jj"]
+
+[node name="LevelSelectScreen" type="Control" unique_id=311696923]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_af4jj")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=791307775]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Header" type="HBoxContainer" parent="VBoxContainer" unique_id=31075715]
+layout_mode = 2
+
+[node name="BackButton" type="Button" parent="VBoxContainer/Header" unique_id=456457740]
+layout_mode = 2
+text = "Back"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer" unique_id=1694559100]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/ScrollContainer" unique_id=711131993]
+layout_mode = 2
+
+[node name="Footer" type="HBoxContainer" parent="VBoxContainer" unique_id=933358487]
+layout_mode = 2
+alignment = 1
+
+[node name="PlayButton" type="Button" parent="VBoxContainer/Footer" unique_id=1586384437]
+layout_mode = 2
+text = "Play"
