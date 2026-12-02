@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://p26sxsubr1eg"]
 
 [ext_resource type="Script" uid="uid://bjqlt6fx82ne3" path="res://core/screens/catalog/level_select/level_select_screen.gd" id="1_af4jj"]
+[ext_resource type="PackedScene" uid="uid://yukn0sjylyv1" path="res://features/encounters/ui/encounter_summary/encounter_summary.tscn" id="2_bjtmw"]
 
 [node name="LevelSelectScreen" type="Control" unique_id=311696923]
 layout_mode = 3
@@ -10,6 +11,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_af4jj")
+encounter_summary_scene = ExtResource("2_bjtmw")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=791307775]
 layout_mode = 1
@@ -30,7 +32,7 @@ text = "Back"
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/ScrollContainer" unique_id=711131993]
+[node name="EncounterSummaryContainer" type="VBoxContainer" parent="VBoxContainer/ScrollContainer" unique_id=711131993]
 layout_mode = 2
 
 [node name="Footer" type="HBoxContainer" parent="VBoxContainer" unique_id=933358487]

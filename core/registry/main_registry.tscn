@@ -2,7 +2,9 @@
 
 [ext_resource type="Script" uid="uid://dygxi5mbd82sv" path="res://core/registry/main_registry.gd" id="1_nmnku"]
 [ext_resource type="Resource" uid="uid://e57tvmrhwyap" path="res://core/screens/resource/main_screen_registry.tres" id="2_pr02m"]
+[ext_resource type="Resource" uid="uid://cun1k8f5n1eub" path="res://features/encounters/resource/main_encounter_registry.tres" id="3_8d1u3"]
 
 [node name="MainRegistry" type="Node2D" unique_id=226627451]
 script = ExtResource("1_nmnku")
 screen_registry = ExtResource("2_pr02m")
+encounter_registry = ExtResource("3_8d1u3")

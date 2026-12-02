@@ -1,13 +1,24 @@
-# TODO: use EncounterData as levels (consider which registry to use: Main or LevelSelect)
+# TODO: somehow pass selected encounter to gameplay scene
 # TODO: eventually include ArenaData too
 extends Control
 
 @onready var back_button: Button = $VBoxContainer/Header/BackButton
+@onready var encounter_summary_container: VBoxContainer = $VBoxContainer/ScrollContainer/EncounterSummaryContainer
 @onready var play_button: Button = $VBoxContainer/Footer/PlayButton
+
+@export var encounter_summary_scene: PackedScene
+
+# TODO: set via callback on encounter summary button up
+var selected_encounter: EncounterData
 
 func _ready() -> void:
 	back_button.button_up.connect(_go_to_main_menu)
 	play_button.button_up.connect(_go_to_gameplay)
+	
+	for encounter_type: StringName in RegistryKeys.Encounters.LIST:
+		var encounter_summary_node: Control = encounter_summary_scene.instantiate()
+		encounter_summary_container.add_child(encounter_summary_node)
+		encounter_summary_node.init(encounter_type)
 
 func _exit_tree() -> void:
 	if back_button.button_up.is_connected(_go_to_main_menu):

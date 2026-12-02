@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="EncounterRegistry" format=3 uid="uid://cun1k8f5n1eub"]
+
+[ext_resource type="Script" uid="uid://iwygbtx62nak" path="res://features/encounters/encounter_registry.gd" id="1_qlfvv"]
+
+[resource]
+script = ExtResource("1_qlfvv")
+preload_types = Array[StringName]([&"training"])
+metadata/_custom_type_script = "uid://iwygbtx62nak"

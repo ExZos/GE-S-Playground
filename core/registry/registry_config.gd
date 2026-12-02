@@ -8,6 +8,7 @@ class Paths:
 	const PLAYERS_CATALOG: String = "res://features/player/catalog"
 	const ENEMIES_CATALOG: String = "res://features/enemies/catalog"
 	const WAVES_CATALOG: String = "res://features/encounters/waves/catalog"
+	const ENCOUNTERS_CATALOG: String = "res://features/encounters/catalog"
 	const VFX_CATALOG: String = "res://features/vfx/catalog"
 
 class TargetExtensions:
@@ -40,6 +41,10 @@ const CATALOG_MANIFEST: Dictionary[String, Dictionary] = {
 	},
 	"Waves": {
 		"path": Paths.WAVES_CATALOG,
+		"target_ext": TargetExtensions.RESOURCE_REGISTRY
+	},
+	"Encounters": {
+		"path": Paths.ENCOUNTERS_CATALOG,
 		"target_ext": TargetExtensions.RESOURCE_REGISTRY
 	},
 	"VFX": {

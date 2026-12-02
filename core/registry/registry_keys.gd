@@ -38,6 +38,11 @@ class Waves:
 	const WANDERING_SHOOTER_WAVE: StringName = &"wandering_shooter_wave"
 	const LIST: PackedStringArray = [DUMMY_X12_WAVE,DUMMY_X4_WAVE,WANDERER_WAVE,WANDERER_X4_WAVE,WANDERING_SHOOTER_WAVE]
 
+class Encounters:
+	const TRAINING: StringName = &"training"
+	const LIST: PackedStringArray = [TRAINING]
+
 class VFX:
 	const BUBBLE_VFX: StringName = &"bubble_vfx"
 	const LIST: PackedStringArray = [BUBBLE_VFX]
+
