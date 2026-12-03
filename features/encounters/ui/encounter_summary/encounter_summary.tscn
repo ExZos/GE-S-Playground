@@ -2,8 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cexw6iv8ql8dl" path="res://features/encounters/ui/encounter_summary/encounter_summary.gd" id="1_mct7g"]
 
-[node name="EncounterSummary" type="Control" unique_id=123987060]
-layout_mode = 3
+[node name="EncounterSummary" type="MarginContainer" unique_id=784223921]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -11,7 +10,8 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_mct7g")
 
+[node name="Button" type="Button" parent="." unique_id=1450723315]
+layout_mode = 2
+
 [node name="Label" type="Label" parent="." unique_id=1025707438]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+layout_mode = 2

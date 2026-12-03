@@ -34,6 +34,8 @@ size_flags_vertical = 3
 
 [node name="EncounterSummaryContainer" type="VBoxContainer" parent="VBoxContainer/ScrollContainer" unique_id=711131993]
 layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
 
 [node name="Footer" type="HBoxContainer" parent="VBoxContainer" unique_id=933358487]
 layout_mode = 2
