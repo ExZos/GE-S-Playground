@@ -31,16 +31,20 @@ class Enemies:
 	const LIST: PackedStringArray = [DUMMY,WANDERER,WANDERING_SHOOTER]
 
 class Waves:
+	const DUMMY_WAVE: StringName = &"dummy_wave"
 	const DUMMY_X12_WAVE: StringName = &"dummy_x12_wave"
 	const DUMMY_X4_WAVE: StringName = &"dummy_x4_wave"
 	const WANDERER_WAVE: StringName = &"wanderer_wave"
 	const WANDERER_X4_WAVE: StringName = &"wanderer_x4_wave"
 	const WANDERING_SHOOTER_WAVE: StringName = &"wandering_shooter_wave"
-	const LIST: PackedStringArray = [DUMMY_X12_WAVE,DUMMY_X4_WAVE,WANDERER_WAVE,WANDERER_X4_WAVE,WANDERING_SHOOTER_WAVE]
+	const WANDERING_SHOOTER_X4_WAVE: StringName = &"wandering_shooter_x4_wave"
+	const LIST: PackedStringArray = [DUMMY_WAVE,DUMMY_X12_WAVE,DUMMY_X4_WAVE,WANDERER_WAVE,WANDERER_X4_WAVE,WANDERING_SHOOTER_WAVE,WANDERING_SHOOTER_X4_WAVE]
 
 class Encounters:
-	const TRAINING: StringName = &"training"
-	const LIST: PackedStringArray = [TRAINING]
+	const INTRODUCTION_ENCOUNTER: StringName = &"introduction_encounter"
+	const TEST_ENCOUNTER: StringName = &"test_encounter"
+	const TRAINING_ENCOUNTER: StringName = &"training_encounter"
+	const LIST: PackedStringArray = [INTRODUCTION_ENCOUNTER,TEST_ENCOUNTER,TRAINING_ENCOUNTER]
 
 class VFX:
 	const BUBBLE_VFX: StringName = &"bubble_vfx"

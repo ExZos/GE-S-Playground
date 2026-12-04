@@ -9,7 +9,6 @@ class_name GameplayScreen
 @onready var enemy_manager: EnemyManager = $EnemyManager
 @onready var encounter_manager: EncounterManager = $EncounterManager
 
-# TODO: in-game selection before loading
 @export var player_data: PlayerData
 @export var encounter_data: EncounterData
 
@@ -22,7 +21,10 @@ var _prev_input_mask: int
 
 var is_paused: bool
 
-func _ready() -> void:
+func init(data: Dictionary) -> void:
+	if data.get("encounter_data") != null:
+		encounter_data = data["encounter_data"]
+	
 	GameplayEventBus.current.register_gameplay_screen(self)
 	GameplayRegistry.current.init()
 	

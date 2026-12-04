@@ -17,7 +17,9 @@ func _exit_tree() -> void:
 		button.button_up.disconnect(_button_up)
 
 func init(encounter_data: EncounterData, _button_up_callback: Callable) -> void:
-	name_label.text = encounter_data.type
+	name_label.text = encounter_data.name
+	
+	
 	button_up_callback = _button_up_callback
 
 func _button_up() -> void:

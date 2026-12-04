@@ -5,6 +5,8 @@ class_name EncounterData
 
 @export var waves: Array[StringName]
 
+var name: String
+
 func _validate_property(property: Dictionary) -> void:
 	super(property)
 	
@@ -14,3 +16,8 @@ func _validate_property(property: Dictionary) -> void:
 
 func _get_type_hint_string() -> String:
 	return ",".join(RegistryKeys.Encounters.LIST)
+
+func _set_type(value: StringName) -> void:
+	super(value)
+	
+	name = type.left(-9).replace("_", " ").capitalize()

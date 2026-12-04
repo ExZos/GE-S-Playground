@@ -20,7 +20,7 @@ func _exit_tree() -> void:
 	if EventBus.exit_game_requested.is_connected(_exit_game):
 		EventBus.exit_game_requested.disconnect(_exit_game)
 		
-func _load_screen(type: String) -> void:
+func _load_screen(type: String, data: Dictionary = {}) -> void:
 	var screen_scene: PackedScene = MainRegistry.get_screen_scene(type)
 	if not screen_scene:
 			push_warning("%s: Screen type '%s' not recognized" % [name, type])
@@ -28,12 +28,16 @@ func _load_screen(type: String) -> void:
 	
 	var screen_node: Node = screen_scene.instantiate()
 	screen_container.add_child(screen_node)
+	
+	# TODO: make all screens have init
+	if screen_node.has_method("init"):
+		screen_node.init(data)
 
-func _change_screen(screen_id: String) -> void:
+func _change_screen(screen_id: String, data: Dictionary = {}) -> void:
 	for child_node: Node in screen_container.get_children():
 		child_node.queue_free()
 	
-	_load_screen(screen_id)
+	_load_screen(screen_id, data)
 
 func _exit_game() -> void:
 	get_tree().quit()

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="WaveData" format=3 uid="uid://d1w3d1a2t4nqr"]
+
+[ext_resource type="Script" uid="uid://c8spo6i3esxxy" path="res://features/encounters/waves/wave_data.gd" id="1_ox4fg"]
+
+[resource]
+script = ExtResource("1_ox4fg")
+enemies = Array[StringName]([&"dummy"])
+type = &"dummy_wave"
+metadata/_custom_type_script = "uid://c8spo6i3esxxy"

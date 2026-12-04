@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="EncounterData" format=3 uid="uid://dc2mcvajil7nc"]
+
+[ext_resource type="Script" uid="uid://cabrc3nnrdlip" path="res://features/encounters/encounter_data.gd" id="1_god6h"]
+
+[resource]
+script = ExtResource("1_god6h")
+waves = Array[StringName]([&"wandering_shooter_x4_wave"])
+type = &"test_encounter"
+metadata/_custom_type_script = "uid://cabrc3nnrdlip"

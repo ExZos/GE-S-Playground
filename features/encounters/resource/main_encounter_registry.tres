@@ -4,5 +4,5 @@
 
 [resource]
 script = ExtResource("1_qlfvv")
-preload_types = Array[StringName]([&"training"])
+preload_types = Array[StringName]([&"introduction_encounter", &"test_encounter", &"training_encounter"])
 metadata/_custom_type_script = "uid://iwygbtx62nak"

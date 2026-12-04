@@ -1,8 +1,10 @@
-# TODO: somehow pass selected encounter to gameplay scene
+# TODO: selected state for EncounterSummary
+# TODO: rework Registries to be able to not preload data (e.g. preload EncounterData but not WaveData and EnemyData)
 # TODO: eventually include ArenaData too
 extends Control
 
 @onready var back_button: Button = $VBoxContainer/Header/BackButton
+@onready var selected_encounter_label: Label = $VBoxContainer/Footer/SelectedEncounter
 @onready var encounter_summary_container: VBoxContainer = $VBoxContainer/ScrollContainer/EncounterSummaryContainer
 @onready var play_button: Button = $VBoxContainer/Footer/PlayButton
 
@@ -34,8 +36,11 @@ func _go_to_main_menu() -> void:
 
 func _set_selected_encounter(encounter_data: EncounterData) -> void:
 	selected_encounter = encounter_data
-	print(selected_encounter.type, " : ", selected_encounter.waves)
+	
+	selected_encounter_label.text = selected_encounter.name
 
 func _go_to_gameplay() -> void:
 	if play_button.is_hovered():
-		EventBus.screen_change_requested.emit(RegistryKeys.Screens.GAMEPLAY_SCREEN)
+		EventBus.screen_change_requested.emit(RegistryKeys.Screens.GAMEPLAY_SCREEN, {
+			"encounter_data": selected_encounter
+		})
