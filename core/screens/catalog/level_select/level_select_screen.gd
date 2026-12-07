@@ -1,4 +1,3 @@
-# TODO: selected state for EncounterSummary
 # TODO: rework Registries to be able to not preload data (e.g. preload EncounterData but not WaveData and EnemyData)
 # TODO: eventually include ArenaData too
 extends Control
@@ -10,18 +9,32 @@ extends Control
 
 @export var encounter_summary_scene: PackedScene
 
-var selected_encounter: EncounterData
+var _encounter_summary_group: ButtonGroup
+var _selected_encounter: EncounterData
 
-func _ready() -> void:
+func init(data: Dictionary) -> void:
+	if data.get("selected_encounter") != null:
+		_selected_encounter = data["selected_encounter"]
+		selected_encounter_label.text = _selected_encounter.name
+	
 	back_button.button_up.connect(_go_to_main_menu)
 	play_button.button_up.connect(_go_to_gameplay)
+	
+	_encounter_summary_group = ButtonGroup.new()
 	
 	for encounter_type: StringName in RegistryKeys.Encounters.LIST:
 		var encounter_data: EncounterData = MainRegistry.get_encounter_data(encounter_type)
 		
-		var encounter_summary_node: MarginContainer = encounter_summary_scene.instantiate()
+		var encounter_summary_node: EncounterSummary = encounter_summary_scene.instantiate()
 		encounter_summary_container.add_child(encounter_summary_node)
-		encounter_summary_node.init(encounter_data, _set_selected_encounter.bind(encounter_data))
+		encounter_summary_node.init(
+			encounter_data, 
+			_set_selected_encounter.bind(encounter_data),
+			_encounter_summary_group
+		)
+		
+		if encounter_data == _selected_encounter:
+			encounter_summary_node.set_selected()
 
 func _exit_tree() -> void:
 	if back_button.button_up.is_connected(_go_to_main_menu):
@@ -35,12 +48,12 @@ func _go_to_main_menu() -> void:
 		EventBus.screen_change_requested.emit(RegistryKeys.Screens.MAIN_MENU_SCREEN)
 
 func _set_selected_encounter(encounter_data: EncounterData) -> void:
-	selected_encounter = encounter_data
+	_selected_encounter = encounter_data
 	
-	selected_encounter_label.text = selected_encounter.name
+	selected_encounter_label.text = _selected_encounter.name
 
 func _go_to_gameplay() -> void:
 	if play_button.is_hovered():
 		EventBus.screen_change_requested.emit(RegistryKeys.Screens.GAMEPLAY_SCREEN, {
-			"encounter_data": selected_encounter
+			"encounter_data": _selected_encounter
 		})

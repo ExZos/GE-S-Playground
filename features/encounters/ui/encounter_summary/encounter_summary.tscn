@@ -12,6 +12,17 @@ script = ExtResource("1_mct7g")
 
 [node name="Button" type="Button" parent="." unique_id=1450723315]
 layout_mode = 2
+toggle_mode = true
 
-[node name="Label" type="Label" parent="." unique_id=1025707438]
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=101089861]
 layout_mode = 2
+mouse_filter = 2
+
+[node name="Name" type="Label" parent="HBoxContainer" unique_id=1025707438]
+layout_mode = 2
+vertical_alignment = 1
+
+[node name="WaveCount" type="Label" parent="HBoxContainer" unique_id=1017012133]
+layout_mode = 2
+horizontal_alignment = 2
+vertical_alignment = 1
