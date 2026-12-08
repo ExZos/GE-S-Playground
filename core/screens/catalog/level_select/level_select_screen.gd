@@ -1,5 +1,9 @@
+# TODO: combine player loadout into something like PreparationScreen
+# TODO: consider replacing encounter_summary with encounter_summaries
 # TODO: rework Registries to be able to not preload data (e.g. preload EncounterData but not WaveData and EnemyData)
+# TODO: consider making Registries store String path params (with a getter) instead of a PackedScene
 # TODO: eventually include ArenaData too
+# TODO: eventually make this a gameplay environment rather than a menu
 extends Control
 
 @onready var back_button: Button = $VBoxContainer/Header/BackButton

@@ -33,8 +33,16 @@ corner_radius_top_right = 3
 corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0ysid"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+
 [resource]
 DangerButton/base_type = &"Button"
 DangerButton/styles/hover = SubResource("StyleBoxFlat_37c73")
 DangerButton/styles/normal = SubResource("StyleBoxFlat_huee6")
 DangerButton/styles/pressed = SubResource("StyleBoxFlat_wrlr7")
+HeaderFooterPanelContainer/base_type = &"PanelContainer"
+HeaderFooterPanelContainer/styles/panel = SubResource("StyleBoxFlat_0ysid")

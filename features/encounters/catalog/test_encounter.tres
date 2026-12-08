@@ -4,6 +4,6 @@
 
 [resource]
 script = ExtResource("1_god6h")
-waves = Array[StringName]([&"wandering_shooter_x4_wave"])
+waves = Array[StringName]([&"wandering_shooter_wave"])
 type = &"test_encounter"
 metadata/_custom_type_script = "uid://cabrc3nnrdlip"

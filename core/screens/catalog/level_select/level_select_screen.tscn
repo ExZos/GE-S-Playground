@@ -3,6 +3,9 @@
 [ext_resource type="Script" uid="uid://bjqlt6fx82ne3" path="res://core/screens/catalog/level_select/level_select_screen.gd" id="1_af4jj"]
 [ext_resource type="PackedScene" uid="uid://yukn0sjylyv1" path="res://features/encounters/ui/encounter_summary/encounter_summary.tscn" id="2_bjtmw"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_bjtmw"]
+font_color = Color(0, 0, 0, 1)
+
 [node name="LevelSelectScreen" type="Control" unique_id=311696923]
 layout_mode = 3
 anchors_preset = 15
@@ -20,12 +23,15 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/separation = 0
 
-[node name="Header" type="HBoxContainer" parent="VBoxContainer" unique_id=31075715]
+[node name="Header" type="PanelContainer" parent="VBoxContainer" unique_id=932745325]
 layout_mode = 2
+theme_type_variation = &"HeaderFooterPanelContainer"
 
 [node name="BackButton" type="Button" parent="VBoxContainer/Header" unique_id=456457740]
 layout_mode = 2
+size_flags_horizontal = 0
 text = "Back"
 
 [node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer" unique_id=1694559100]
@@ -37,15 +43,19 @@ layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 6
 
-[node name="Footer" type="HBoxContainer" parent="VBoxContainer" unique_id=933358487]
+[node name="Footer" type="PanelContainer" parent="VBoxContainer" unique_id=346458273]
 layout_mode = 2
-alignment = 2
+theme_type_variation = &"HeaderFooterPanelContainer"
 
 [node name="SelectedEncounter" type="Label" parent="VBoxContainer/Footer" unique_id=488659371]
 layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 1
+label_settings = SubResource("LabelSettings_bjtmw")
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="PlayButton" type="Button" parent="VBoxContainer/Footer" unique_id=1586384437]
 layout_mode = 2
+size_flags_horizontal = 8
 text = "Play"
