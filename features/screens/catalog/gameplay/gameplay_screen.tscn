@@ -1,17 +1,23 @@
 [gd_scene format=3 uid="uid://x4pbsn0u5oci"]
 
 [ext_resource type="Script" uid="uid://c6klmyhqcx6dx" path="res://core/input/player_input.gd" id="1_2klwo"]
-[ext_resource type="Script" uid="uid://chnm4a6v3t7eq" path="res://core/screens/catalog/gameplay/gameplay_screen.gd" id="1_vlims"]
+[ext_resource type="Script" uid="uid://chnm4a6v3t7eq" path="res://features/screens/catalog/gameplay/gameplay_screen.gd" id="1_vlims"]
 [ext_resource type="Resource" uid="uid://bh2f8amnbm7du" path="res://features/player/catalog/player.tres" id="3_6oeol"]
 [ext_resource type="Resource" uid="uid://dc2mcvajil7nc" path="res://features/encounters/catalog/test_encounter.tres" id="3_hv1jc"]
-[ext_resource type="Script" uid="uid://dpl71fwb5iw5s" path="res://shared/signals/gameplay_event_bus.gd" id="4_71t5n"]
-[ext_resource type="PackedScene" uid="uid://djs6um4xaklck" path="res://features/gameplay/gameplay_registry.tscn" id="4_d43qy"]
+[ext_resource type="Script" uid="uid://dpl71fwb5iw5s" path="res://features/gameplay/gameplay_event_bus.gd" id="4_pr76r"]
+[ext_resource type="Script" uid="uid://dgcwqoabj1cpu" path="res://features/gameplay/gameplay_registry.gd" id="5_2e4f5"]
 [ext_resource type="Script" uid="uid://celyl8lxqchrt" path="res://features/enemies/enemy_manager.gd" id="5_44yjj"]
 [ext_resource type="Script" uid="uid://bxuayk5f3f5mo" path="res://features/projectiles/projectile_manager.gd" id="6_btwaa"]
+[ext_resource type="Resource" uid="uid://8i14jggo8nkg" path="res://features/projectiles/resources/main_projectile_registry.tres" id="6_gm58f"]
+[ext_resource type="Resource" uid="uid://dqopbcpjavjob" path="res://features/skills/resources/main_skill_registry.tres" id="7_ec12i"]
 [ext_resource type="Script" uid="uid://ckiohqwn27g8f" path="res://features/encounters/encounter_manager.gd" id="7_gm0ip"]
+[ext_resource type="Resource" uid="uid://dk33pkn0gvvpo" path="res://features/player/resources/main_player_registry.tres" id="8_7ipyx"]
 [ext_resource type="PackedScene" uid="uid://cyvm2qijsr3mp" path="res://features/world/arena/arena.tscn" id="8_etiv6"]
 [ext_resource type="Resource" uid="uid://tbocpr7yprwa" path="res://features/world/arena/default_arena.tres" id="9_evybk"]
+[ext_resource type="Resource" uid="uid://d22k4gl8dmxo1" path="res://features/enemies/resource/main_enemy_registry.tres" id="9_fa6w1"]
 [ext_resource type="PackedScene" uid="uid://bk7ksdidmq8ap" path="res://features/player/catalog/player.tscn" id="10_18wl5"]
+[ext_resource type="Resource" uid="uid://lobs8aymboyx" path="res://features/encounters/waves/resource/main_wave_registry.tres" id="10_gd35a"]
+[ext_resource type="Resource" uid="uid://bt3wpogny16hm" path="res://features/vfx/resource/main_vfx_registry.tres" id="11_31a0w"]
 [ext_resource type="Script" uid="uid://b1iphtfxsb15w" path="res://features/vfx/vfx_layer.gd" id="11_60ex5"]
 [ext_resource type="PackedScene" uid="uid://by0k8264jyh5o" path="res://features/gameplay/ui/ui_layer.tscn" id="12_mb3yu"]
 
@@ -23,9 +29,16 @@ player_data = ExtResource("3_6oeol")
 encounter_data = ExtResource("3_hv1jc")
 
 [node name="GameplayEventBus" type="Node" parent="." unique_id=1703255429]
-script = ExtResource("4_71t5n")
+script = ExtResource("4_pr76r")
 
-[node name="GameplayRegistry" parent="." unique_id=1925949764 instance=ExtResource("4_d43qy")]
+[node name="GameplayRegistry" type="Node" parent="." unique_id=862582949]
+script = ExtResource("5_2e4f5")
+projectile_registry = ExtResource("6_gm58f")
+skill_registry = ExtResource("7_ec12i")
+player_registry = ExtResource("8_7ipyx")
+enemy_registry = ExtResource("9_fa6w1")
+wave_registry = ExtResource("10_gd35a")
+vfx_registry = ExtResource("11_31a0w")
 
 [node name="PlayerInput" type="Node" parent="." unique_id=550388586]
 script = ExtResource("1_2klwo")

@@ -2,7 +2,7 @@ class_name RegistryConfig
 
 class Paths:
 	const REGISTRY_KEYS: String = "res://core/registry/registry_keys.gd"
-	const SCREENS_CATALOG: String = "res://core/screens/catalog"
+	const SCREENS_CATALOG: String = "res://features/screens/catalog"
 	const PROJECTILES_CATALOG: String = "res://features/projectiles/catalog"
 	const SKILLS_CATALOG: String = "res://features/skills/catalog"
 	const PLAYERS_CATALOG: String = "res://features/player/catalog"

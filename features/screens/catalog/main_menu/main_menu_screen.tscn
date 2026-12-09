@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://brdllaurcjmgo"]
 
-[ext_resource type="Script" uid="uid://r4m420jvo7g3" path="res://core/screens/catalog/main_menu/main_menu_screen.gd" id="1_sx60b"]
+[ext_resource type="Script" uid="uid://r4m420jvo7g3" path="res://features/screens/catalog/main_menu/main_menu_screen.gd" id="1_sx60b"]
 [ext_resource type="PackedScene" uid="uid://bua8fhfoxmyxn" path="res://shared/ui/components/confirmation_modal/confirmation_modal.tscn" id="3_cj1wq"]
 
 [node name="MainMenuScreen" type="Control" unique_id=1165459520]

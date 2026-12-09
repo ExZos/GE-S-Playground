@@ -1,6 +1,6 @@
+# TODO: encounter details for selected encounter
 # TODO: combine player loadout into something like PreparationScreen
 # TODO: consider replacing encounter_summary with encounter_summaries
-# TODO: rework Registries to be able to not preload data (e.g. preload EncounterData but not WaveData and EnemyData)
 # TODO: consider making Registries store String path params (with a getter) instead of a PackedScene
 # TODO: eventually include ArenaData too
 # TODO: eventually make this a gameplay environment rather than a menu
@@ -21,13 +21,15 @@ func init(data: Dictionary) -> void:
 		_selected_encounter = data["selected_encounter"]
 		selected_encounter_label.text = _selected_encounter.name
 	
+	LevelSelectRegistry.current.init()
+	
 	back_button.button_up.connect(_go_to_main_menu)
 	play_button.button_up.connect(_go_to_gameplay)
 	
 	_encounter_summary_group = ButtonGroup.new()
 	
 	for encounter_type: StringName in RegistryKeys.Encounters.LIST:
-		var encounter_data: EncounterData = MainRegistry.get_encounter_data(encounter_type)
+		var encounter_data: EncounterData = LevelSelectRegistry.current.get_encounter_data(encounter_type)
 		
 		var encounter_summary_node: EncounterSummary = encounter_summary_scene.instantiate()
 		encounter_summary_container.add_child(encounter_summary_node)
