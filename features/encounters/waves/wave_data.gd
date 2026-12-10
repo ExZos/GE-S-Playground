@@ -7,6 +7,7 @@ class_name WaveData
 @export var enemies: Array[StringName]
 
 var _enemy_max_dimensions: SGFixedVector2 = SGFixed.vector2(0, 0)
+var description: String
 
 func _validate_property(property: Dictionary) -> void:
 	super(property)

@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dhgiwxmyvgxyl"]
+
+[ext_resource type="Script" uid="uid://c1ve1aoba5akk" path="res://features/encounters/waves/ui/wave_details/wave_details.gd" id="1_vqw41"]
+
+[node name="WaveDetails" type="MarginContainer" unique_id=1024637611]
+offset_right = 1.0
+offset_bottom = 23.0
+script = ExtResource("1_vqw41")
+
+[node name="Description" type="Label" parent="." unique_id=818820247]
+layout_mode = 2

@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://b8qnju0mgs0g"]
+
+[ext_resource type="Script" uid="uid://c1bnqer4ku0o6" path="res://features/encounters/ui/encounter_details/encounter_details.gd" id="1_alre6"]
+[ext_resource type="PackedScene" uid="uid://dhgiwxmyvgxyl" path="res://features/encounters/waves/ui/wave_details/wave_details.tscn" id="2_kewjo"]
+
+[node name="EncounterDetails" type="MarginContainer" unique_id=1492759871]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_alre6")
+wave_details_scene = ExtResource("2_kewjo")
+
+[node name="Name" type="Label" parent="." unique_id=213293194]
+layout_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=863036563]
+layout_mode = 2
+
+[node name="WaveDetailsContainer" type="VBoxContainer" parent="ScrollContainer" unique_id=2009386857]
+layout_mode = 2
+
+[node name="WaveDescription" type="Label" parent="ScrollContainer/WaveDetailsContainer" unique_id=182929043]
+layout_mode = 2

@@ -3,6 +3,8 @@ extends CharacterData
 
 class_name EnemyData
 
+var name: String
+
 # TODO: move cooldown with duration leading to idle time
 @export var min_move_duration: int:
 	set(value):
@@ -32,3 +34,8 @@ var fp_max_attack_cooldown: int
 
 func _get_type_hint_string() -> String:
 	return ",".join(RegistryKeys.Enemies.LIST)
+
+func _set_type(value: StringName) -> void:
+	super(value)
+	
+	name = type.replace("_", " ").capitalize()

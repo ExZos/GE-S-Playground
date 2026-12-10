@@ -2,8 +2,11 @@
 
 [ext_resource type="Script" uid="uid://bjqlt6fx82ne3" path="res://features/screens/catalog/level_select/level_select_screen.gd" id="1_af4jj"]
 [ext_resource type="PackedScene" uid="uid://yukn0sjylyv1" path="res://features/encounters/ui/encounter_summary/encounter_summary.tscn" id="2_bjtmw"]
+[ext_resource type="PackedScene" uid="uid://b8qnju0mgs0g" path="res://features/encounters/ui/encounter_details/encounter_details.tscn" id="3_8dqcn"]
 [ext_resource type="Script" uid="uid://dwau8162ins3j" path="res://features/level_select/level_select_registry.gd" id="4_8dqcn"]
 [ext_resource type="Resource" uid="uid://cun1k8f5n1eub" path="res://features/encounters/resource/main_encounter_registry.tres" id="4_j88ej"]
+[ext_resource type="Resource" uid="uid://lobs8aymboyx" path="res://features/encounters/waves/resource/main_wave_registry.tres" id="5_stupv"]
+[ext_resource type="Resource" uid="uid://d22k4gl8dmxo1" path="res://features/enemies/resource/main_enemy_registry.tres" id="6_u64ci"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_bjtmw"]
 font_color = Color(0, 0, 0, 1)
@@ -21,6 +24,8 @@ encounter_summary_scene = ExtResource("2_bjtmw")
 [node name="LevelSelectRegistry" type="Node" parent="." unique_id=1828058919]
 script = ExtResource("4_8dqcn")
 encounter_registry = ExtResource("4_j88ej")
+wave_registry = ExtResource("5_stupv")
+enemy_registry = ExtResource("6_u64ci")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=791307775]
 layout_mode = 1
@@ -40,14 +45,23 @@ layout_mode = 2
 size_flags_horizontal = 0
 text = "Back"
 
-[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer" unique_id=1694559100]
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1087152001]
 layout_mode = 2
 size_flags_vertical = 3
+alignment = 1
 
-[node name="EncounterSummaryContainer" type="VBoxContainer" parent="VBoxContainer/ScrollContainer" unique_id=711131993]
+[node name="EncounterSummaryScroll" type="ScrollContainer" parent="VBoxContainer/HBoxContainer" unique_id=1694559100]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="EncounterSummaryContainer" type="VBoxContainer" parent="VBoxContainer/HBoxContainer/EncounterSummaryScroll" unique_id=711131993]
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 6
+
+[node name="EncounterDetails" parent="VBoxContainer/HBoxContainer" unique_id=1492759871 instance=ExtResource("3_8dqcn")]
+layout_mode = 2
 
 [node name="Footer" type="PanelContainer" parent="VBoxContainer" unique_id=346458273]
 layout_mode = 2
