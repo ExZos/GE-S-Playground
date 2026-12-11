@@ -14,12 +14,11 @@ extends Control
 @export var encounter_summary_scene: PackedScene
 
 var _encounter_summary_group: ButtonGroup
-var _selected_encounter: EncounterViewData
+var _selected_encounter_data: EncounterData
 
 func init(data: Dictionary) -> void:
-	if data.get("selected_encounter") != null:
-		_selected_encounter = data["selected_encounter"]
-		selected_encounter_label.text = _selected_encounter.name
+	if data.get("encounter_data") != null:
+		_set_selected_encounter(LevelSelectRegistry.current.get_encounter_view_data(data["encounter_data"].type))
 	
 	LevelSelectRegistry.current.init()
 	
@@ -39,7 +38,7 @@ func init(data: Dictionary) -> void:
 			_encounter_summary_group
 		)
 		
-		if encounter == _selected_encounter:
+		if encounter.data == _selected_encounter_data:
 			encounter_summary_node.set_selected()
 
 func _exit_tree() -> void:
@@ -54,14 +53,14 @@ func _go_to_main_menu() -> void:
 		EventBus.screen_change_requested.emit(RegistryKeys.Screens.MAIN_MENU_SCREEN)
 
 func _set_selected_encounter(encounter: EncounterViewData) -> void:
-	_selected_encounter = encounter
+	_selected_encounter_data = encounter.data
 	
-	selected_encounter_label.text = _selected_encounter.data.name
+	selected_encounter_label.text = _selected_encounter_data.name
 	
-	encounter_details.init(_selected_encounter)
+	encounter_details.init(encounter)
 
 func _go_to_gameplay() -> void:
 	if play_button.is_hovered():
 		EventBus.screen_change_requested.emit(RegistryKeys.Screens.GAMEPLAY_SCREEN, {
-			"encounter_data": _selected_encounter
+			"encounter_data": _selected_encounter_data
 		})
