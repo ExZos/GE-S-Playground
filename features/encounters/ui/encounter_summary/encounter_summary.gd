@@ -1,7 +1,5 @@
 extends MarginContainer
 
-# TODO: display other relevant encounter data (waves and enemies in wave)
-# TODO: consider having encounter data with more detailed wave and enemy data directly
 class_name EncounterSummary
 
 @onready var button: Button = $Button

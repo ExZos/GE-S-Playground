@@ -1,12 +1,11 @@
-extends MarginContainer
+extends PanelContainer
 
 # TODO: total enemy count, disregarding waves
 class_name EncounterDetails
 
-@onready var name_label: Label = $Name
-@onready var scroll_container: ScrollContainer = $ScrollContainer
-@onready var wave_details_container: VBoxContainer = $ScrollContainer/WaveDetailsContainer
-@onready var wave_description_label: Label = $ScrollContainer/WaveDetailsContainer/WaveDescription
+@onready var name_label: Label = $VBoxContainer/Name
+@onready var scroll_container: ScrollContainer = $VBoxContainer/ScrollContainer
+@onready var wave_details_container: VBoxContainer = $VBoxContainer/ScrollContainer/WaveDetailsContainer
 
 @export var wave_details_scene: PackedScene
 

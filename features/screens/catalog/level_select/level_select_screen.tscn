@@ -54,6 +54,8 @@ alignment = 1
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
+horizontal_scroll_mode = 0
 
 [node name="EncounterSummaryContainer" type="VBoxContainer" parent="VBoxContainer/HBoxContainer/EncounterSummaryScroll" unique_id=711131993]
 layout_mode = 2
@@ -62,6 +64,14 @@ size_flags_vertical = 6
 
 [node name="EncounterDetails" parent="VBoxContainer/HBoxContainer" unique_id=1492759871 instance=ExtResource("3_8dqcn")]
 layout_mode = 2
+size_flags_vertical = 1
+
+[node name="EncounterSelectPrompt" type="Label" parent="VBoxContainer/HBoxContainer/EncounterDetails" unique_id=1161599230]
+layout_mode = 2
+size_flags_vertical = 1
+text = "Select a level"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Footer" type="PanelContainer" parent="VBoxContainer" unique_id=346458273]
 layout_mode = 2
@@ -71,11 +81,13 @@ theme_type_variation = &"HeaderFooterPanelContainer"
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 1
+text = "Select a level"
 label_settings = SubResource("LabelSettings_bjtmw")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="PlayButton" type="Button" parent="VBoxContainer/Footer" unique_id=1586384437]
+[node name="StartButton" type="Button" parent="VBoxContainer/Footer" unique_id=1586384437]
 layout_mode = 2
 size_flags_horizontal = 8
-text = "Play"
+disabled = true
+text = "Start"

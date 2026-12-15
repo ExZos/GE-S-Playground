@@ -1,4 +1,4 @@
-# TODO: combine player loadout into something like PreparationScreen
+# TODO: combine with player loadout into something like PreparationScreen
 # TODO: consider replacing encounter_summary with encounter_summaries
 # TODO: consider making Registries store String path params (with a getter) instead of a PackedScene
 # TODO: eventually include ArenaData too
@@ -9,7 +9,8 @@ extends Control
 @onready var selected_encounter_label: Label = $VBoxContainer/Footer/SelectedEncounter
 @onready var encounter_summary_container: VBoxContainer = $VBoxContainer/HBoxContainer/EncounterSummaryScroll/EncounterSummaryContainer
 @onready var encounter_details: EncounterDetails = $VBoxContainer/HBoxContainer/EncounterDetails
-@onready var play_button: Button = $VBoxContainer/Footer/PlayButton
+@onready var encounter_select_prompt_label: Label = $VBoxContainer/HBoxContainer/EncounterDetails/EncounterSelectPrompt
+@onready var start_button: Button = $VBoxContainer/Footer/StartButton
 
 @export var encounter_summary_scene: PackedScene
 
@@ -23,7 +24,7 @@ func init(data: Dictionary) -> void:
 	LevelSelectRegistry.current.init()
 	
 	back_button.button_up.connect(_go_to_main_menu)
-	play_button.button_up.connect(_go_to_gameplay)
+	start_button.button_up.connect(_go_to_gameplay)
 	
 	_encounter_summary_group = ButtonGroup.new()
 	
@@ -45,22 +46,27 @@ func _exit_tree() -> void:
 	if back_button.button_up.is_connected(_go_to_main_menu):
 		back_button.button_up.disconnect(_go_to_main_menu)
 	
-	if play_button.button_up.is_connected(_go_to_gameplay):
-		play_button.button_up.disconnect(_go_to_gameplay)
+	if start_button.button_up.is_connected(_go_to_gameplay):
+		start_button.button_up.disconnect(_go_to_gameplay)
 
 func _go_to_main_menu() -> void:
 	if back_button.is_hovered():
 		EventBus.screen_change_requested.emit(RegistryKeys.Screens.MAIN_MENU_SCREEN)
 
 func _set_selected_encounter(encounter: EncounterViewData) -> void:
-	_selected_encounter_data = encounter.data
+	if encounter.data == _selected_encounter_data:
+		return
 	
-	selected_encounter_label.text = _selected_encounter_data.name
+	encounter_select_prompt_label.visible = false
+	start_button.disabled = false
+	
+	_selected_encounter_data = encounter.data
+	selected_encounter_label.text = "Level: %s" % _selected_encounter_data.name
 	
 	encounter_details.init(encounter)
 
 func _go_to_gameplay() -> void:
-	if play_button.is_hovered():
+	if start_button.is_hovered():
 		EventBus.screen_change_requested.emit(RegistryKeys.Screens.GAMEPLAY_SCREEN, {
 			"encounter_data": _selected_encounter_data
 		})

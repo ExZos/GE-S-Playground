@@ -3,8 +3,8 @@ extends RefCounted
 class_name WaveViewData
 
 var data: WaveData
-var enemies: Array[EnemyViewData]
+var enemy_counts: Array[EnemyCountViewData]
 
-func _init(wave_data: WaveData, _enemies: Array[EnemyViewData]) -> void:
+func _init(wave_data: WaveData, _enemy_counts: Array[EnemyCountViewData]) -> void:
 	data = wave_data
-	enemies = _enemies
+	enemy_counts = _enemy_counts

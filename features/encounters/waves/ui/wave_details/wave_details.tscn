@@ -2,10 +2,24 @@
 
 [ext_resource type="Script" uid="uid://c1ve1aoba5akk" path="res://features/encounters/waves/ui/wave_details/wave_details.gd" id="1_vqw41"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vqw41"]
+content_margin_left = 4.0
+content_margin_right = 4.0
+draw_center = false
+border_width_bottom = 1
+
 [node name="WaveDetails" type="MarginContainer" unique_id=1024637611]
 offset_right = 1.0
 offset_bottom = 23.0
 script = ExtResource("1_vqw41")
 
-[node name="Description" type="Label" parent="." unique_id=818820247]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1155313277]
+layout_mode = 2
+
+[node name="WaveNumber" type="Label" parent="VBoxContainer" unique_id=1108519376]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_vqw41")
+
+[node name="Description" type="Label" parent="VBoxContainer" unique_id=818820247]
 layout_mode = 2
