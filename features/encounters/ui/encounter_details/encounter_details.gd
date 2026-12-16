@@ -1,13 +1,17 @@
 extends PanelContainer
 
-# TODO: total enemy count, disregarding waves
 class_name EncounterDetails
 
 @onready var name_label: Label = $VBoxContainer/Name
 @onready var scroll_container: ScrollContainer = $VBoxContainer/ScrollContainer
-@onready var wave_details_container: VBoxContainer = $VBoxContainer/ScrollContainer/WaveDetailsContainer
+@onready var wave_details_container: VBoxContainer = $VBoxContainer/ScrollContainer/VBoxContainer/WaveDetailsContainer
+@onready var total_title_label: Label = $VBoxContainer/ScrollContainer/VBoxContainer/TotalContainer/TotalTitle
+@onready var total_description_label: Label = $VBoxContainer/ScrollContainer/VBoxContainer/TotalContainer/TotalDescription
 
 @export var wave_details_scene: PackedScene
+
+func _ready() -> void:
+	total_title_label.visible = false
 
 func init(encounter: EncounterViewData) -> void:
 	name_label.text = encounter.data.name
@@ -23,5 +27,12 @@ func init(encounter: EncounterViewData) -> void:
 		wave_details_node.init(wave, wave_count)
 		
 		wave_count += 1
+	
+	var totals: String = ""
+	for enemy_count: EnemyCountViewData in encounter.enemy_counts:
+		totals += "%dx %s\n" % [enemy_count.count, enemy_count.data.name]
+	
+	total_title_label.visible = true
+	total_description_label.text = totals.rstrip("\n")
 	
 	scroll_container.scroll_vertical = 0

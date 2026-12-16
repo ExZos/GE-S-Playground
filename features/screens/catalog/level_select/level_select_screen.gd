@@ -1,3 +1,4 @@
+# TODO: consider looking up registry for encounter view data with encounter data instead of encounter type
 # TODO: combine with player loadout into something like PreparationScreen
 # TODO: consider replacing encounter_summary with encounter_summaries
 # TODO: consider making Registries store String path params (with a getter) instead of a PackedScene
@@ -19,7 +20,7 @@ var _selected_encounter_data: EncounterData
 
 func init(data: Dictionary) -> void:
 	if data.get("encounter_data") != null:
-		_set_selected_encounter(LevelSelectRegistry.current.get_encounter_view_data(data["encounter_data"].type))
+		_set_selected_encounter(data["encounter_data"])
 	
 	LevelSelectRegistry.current.init()
 	
@@ -29,17 +30,17 @@ func init(data: Dictionary) -> void:
 	_encounter_summary_group = ButtonGroup.new()
 	
 	for encounter_type: StringName in RegistryKeys.Encounters.LIST:
-		var encounter: EncounterViewData = LevelSelectRegistry.current.get_encounter_view_data(encounter_type)
+		var encounter_data: EncounterData = LevelSelectRegistry.current.get_encounter_data(encounter_type)
 		
 		var encounter_summary_node: EncounterSummary = encounter_summary_scene.instantiate()
 		encounter_summary_container.add_child(encounter_summary_node)
 		encounter_summary_node.init(
-			encounter.data,
-			_set_selected_encounter.bind(encounter),
+			encounter_data,
+			_set_selected_encounter.bind(encounter_data),
 			_encounter_summary_group
 		)
 		
-		if encounter.data == _selected_encounter_data:
+		if encounter_data == _selected_encounter_data:
 			encounter_summary_node.set_selected()
 
 func _exit_tree() -> void:
@@ -53,15 +54,19 @@ func _go_to_main_menu() -> void:
 	if back_button.is_hovered():
 		EventBus.screen_change_requested.emit(RegistryKeys.Screens.MAIN_MENU_SCREEN)
 
-func _set_selected_encounter(encounter: EncounterViewData) -> void:
-	if encounter.data == _selected_encounter_data:
+func _set_selected_encounter(encounter_data: EncounterData) -> void:
+	if encounter_data == _selected_encounter_data:
 		return
 	
 	encounter_select_prompt_label.visible = false
 	start_button.disabled = false
 	
-	_selected_encounter_data = encounter.data
+	_selected_encounter_data = encounter_data
 	selected_encounter_label.text = "Level: %s" % _selected_encounter_data.name
+	
+	var encounter: EncounterViewData = LevelSelectRegistry.current.get_encounter_view_data(encounter_data.type)
+	if not encounter:
+			push_warning("%s: Encounter type '%s' not recognized" % [name, encounter_data.type])
 	
 	encounter_details.init(encounter)
 

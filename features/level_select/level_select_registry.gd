@@ -20,6 +20,9 @@ func init() -> void:
 	wave_registry.init()
 	enemy_registry.init()
 
+func get_encounter_data(encounter_type: StringName) -> EncounterData:
+	return encounter_registry.get_data(encounter_type)
+
 func get_encounter_view_data(encounter_type: StringName) -> EncounterViewData:
 	var encounter_data: EncounterData = encounter_registry.get_data(encounter_type)
 	if not encounter_data:
