@@ -25,7 +25,7 @@ func _exit_tree() -> void:
 
 func _go_to_level_select() -> void:
 	if play_button.is_hovered():
-		EventBus.screen_change_requested.emit(RegistryKeys.Screens.LEVEL_SELECT_SCREEN)
+		EventBus.screen_change_requested.emit(RegistryKeys.Screens.PREPARATION_SCREEN)
 
 func _go_to_settings() -> void:
 	if settings_button.is_hovered():

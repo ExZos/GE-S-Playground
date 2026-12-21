@@ -41,12 +41,16 @@ func init() -> void:
 	_pending_input_mask = 0
 	
 	GameplayEventBus.current.unpause_requested.connect(_set_unpause_input)
+	GameplayEventBus.current.go_to_skill_select_requested.connect(_set_go_to_skill_select_input)
 	GameplayEventBus.current.go_to_level_select_requested.connect(_set_go_to_level_select_input)
 	GameplayEventBus.current.go_to_main_menu_requested.connect(_set_go_to_main_menu_input)
 
 func _exit_tree() -> void:
 	if GameplayEventBus.current.unpause_requested.is_connected(_set_unpause_input):
 		GameplayEventBus.current.unpause_requested.disconnect(_set_unpause_input)
+	
+	if GameplayEventBus.current.go_to_skill_select_requested.is_connected(_set_go_to_skill_select_input):
+		GameplayEventBus.current.go_to_skill_select_requested.disconnect(_set_go_to_skill_select_input)
 	
 	if GameplayEventBus.current.go_to_level_select_requested.is_connected(_set_go_to_level_select_input):
 		GameplayEventBus.current.go_to_level_select_requested.disconnect(_set_go_to_level_select_input)
@@ -96,6 +100,9 @@ func get_input_mask() -> int:
 
 func _set_unpause_input() -> void:
 	_pending_input_mask |= InputConstants.Bit.PAUSE
+
+func _set_go_to_skill_select_input() -> void:
+	_pending_input_mask |= InputConstants.Bit.GO_TO_SKILL_SELECT
 
 func _set_go_to_level_select_input() -> void:
 	_pending_input_mask |= InputConstants.Bit.GO_TO_LEVEL_SELECT

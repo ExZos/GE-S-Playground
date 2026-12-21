@@ -1,12 +1,12 @@
 extends Node
 
-class_name LevelSelectRegistry
+class_name PreparationRegistry
 
 @export var encounter_registry: EncounterRegistry
 @export var wave_registry: WaveRegistry
 @export var enemy_registry: EnemyRegistry
 
-static var current: LevelSelectRegistry
+static var current: PreparationRegistry
 
 func _enter_tree() -> void:
 	current = self
@@ -23,11 +23,7 @@ func init() -> void:
 func get_encounter_data(encounter_type: StringName) -> EncounterData:
 	return encounter_registry.get_data(encounter_type)
 
-func get_encounter_view_data(encounter_type: StringName) -> EncounterViewData:
-	var encounter_data: EncounterData = encounter_registry.get_data(encounter_type)
-	if not encounter_data:
-		push_warning("%s: Encounter type '%s' not recognized" % [name, encounter_type])
-	
+func get_encounter_view_data(encounter_data: EncounterData) -> EncounterViewData:
 	var wave_view_data_arr: Array[WaveViewData] = []
 	
 	for wave_type: StringName in encounter_data.waves:

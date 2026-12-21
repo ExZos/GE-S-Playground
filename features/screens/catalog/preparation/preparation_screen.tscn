@@ -1,0 +1,116 @@
+[gd_scene format=3 uid="uid://p26sxsubr1eg"]
+
+[ext_resource type="Script" uid="uid://bjqlt6fx82ne3" path="res://features/screens/catalog/preparation/preparation_screen.gd" id="1_p1q8t"]
+[ext_resource type="PackedScene" uid="uid://yukn0sjylyv1" path="res://features/encounters/ui/encounter_summary/encounter_summary.tscn" id="2_4aynp"]
+[ext_resource type="Script" uid="uid://dwau8162ins3j" path="res://features/preparation/preparation_registry.gd" id="3_p6jka"]
+[ext_resource type="Resource" uid="uid://cun1k8f5n1eub" path="res://features/encounters/resource/main_encounter_registry.tres" id="4_i8ljg"]
+[ext_resource type="Resource" uid="uid://lobs8aymboyx" path="res://features/encounters/waves/resource/main_wave_registry.tres" id="5_4b1a3"]
+[ext_resource type="Resource" uid="uid://d22k4gl8dmxo1" path="res://features/enemies/resource/main_enemy_registry.tres" id="6_rd3tg"]
+[ext_resource type="PackedScene" uid="uid://b8qnju0mgs0g" path="res://features/encounters/ui/encounter_details/encounter_details.tscn" id="7_qyu61"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_u64ci"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_bjtmw"]
+font_color = Color(0, 0, 0, 1)
+
+[node name="PreparationScreen" type="Control" unique_id=311696923]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_p1q8t")
+encounter_summary_scene = ExtResource("2_4aynp")
+
+[node name="PreparationRegistry" type="Node" parent="." unique_id=1828058919]
+script = ExtResource("3_p6jka")
+encounter_registry = ExtResource("4_i8ljg")
+wave_registry = ExtResource("5_4b1a3")
+enemy_registry = ExtResource("6_rd3tg")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=791307775]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="Header" type="PanelContainer" parent="VBoxContainer" unique_id=932745325]
+layout_mode = 2
+theme_type_variation = &"HeaderFooterPanelContainer"
+
+[node name="MainMenuButton" type="Button" parent="VBoxContainer/Header" unique_id=456457740]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Main Menu"
+
+[node name="TabBar" type="TabBar" parent="VBoxContainer/Header" unique_id=2437913]
+layout_mode = 2
+tab_alignment = 2
+
+[node name="TabContainer" type="TabContainer" parent="VBoxContainer" unique_id=1650959279]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxEmpty_u64ci")
+current_tab = 0
+tabs_visible = false
+tab_0/title = "Level"
+tab_1/title = "Skills"
+
+[node name="LevelSelect" type="HBoxContainer" parent="VBoxContainer/TabContainer" unique_id=1087152001]
+layout_mode = 2
+size_flags_vertical = 3
+metadata/_tab_index = 0
+metadata/_tab_name = "Level"
+
+[node name="EncounterSummaryScroll" type="ScrollContainer" parent="VBoxContainer/TabContainer/LevelSelect" unique_id=1694559100]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
+horizontal_scroll_mode = 0
+
+[node name="EncounterSummaryContainer" type="VBoxContainer" parent="VBoxContainer/TabContainer/LevelSelect/EncounterSummaryScroll" unique_id=711131993]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+
+[node name="EncounterDetails" parent="VBoxContainer/TabContainer/LevelSelect" unique_id=1492759871 instance=ExtResource("7_qyu61")]
+layout_mode = 2
+size_flags_vertical = 1
+
+[node name="EncounterSelectPrompt" type="Label" parent="VBoxContainer/TabContainer/LevelSelect/EncounterDetails" unique_id=1161599230]
+layout_mode = 2
+size_flags_vertical = 1
+text = "Select a level"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SkillSelect" type="HBoxContainer" parent="VBoxContainer/TabContainer" unique_id=72902678]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+metadata/_tab_index = 1
+metadata/_tab_name = "Skills"
+
+[node name="Footer" type="PanelContainer" parent="VBoxContainer" unique_id=346458273]
+layout_mode = 2
+theme_type_variation = &"HeaderFooterPanelContainer"
+
+[node name="SelectedEncounter" type="Label" parent="VBoxContainer/Footer" unique_id=488659371]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 1
+text = "Select a level"
+label_settings = SubResource("LabelSettings_bjtmw")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StartButton" type="Button" parent="VBoxContainer/Footer" unique_id=1586384437]
+layout_mode = 2
+size_flags_horizontal = 8
+disabled = true
+text = "Start"

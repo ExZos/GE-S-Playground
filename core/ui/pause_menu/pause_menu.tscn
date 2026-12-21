@@ -53,10 +53,15 @@ layout_mode = 2
 size_flags_horizontal = 4
 text = "Resume"
 
+[node name="SkillSelectButton" type="Button" parent="MenuContainer/ButtonContainer" unique_id=79257549]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Change Skills"
+
 [node name="LevelSelectButton" type="Button" parent="MenuContainer/ButtonContainer" unique_id=276171715]
 layout_mode = 2
 size_flags_horizontal = 4
-text = "Level Select"
+text = "Change Level"
 
 [node name="MainMenuButton" type="Button" parent="MenuContainer/ButtonContainer" unique_id=1819623209]
 layout_mode = 2

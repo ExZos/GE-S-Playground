@@ -25,8 +25,9 @@ class Bit:
 	const NEXT_WAVE: int = 1 << 13
 	
 	# Not linked to any player input
-	const GO_TO_LEVEL_SELECT: int = 1 << 14
-	const GO_TO_MAIN_MENU: int = 1 << 15
+	const GO_TO_SKILL_SELECT: int = 1 << 14
+	const GO_TO_LEVEL_SELECT: int = 1 << 15
+	const GO_TO_MAIN_MENU: int = 1 << 16
 	
 	# TODO: add diagonals
 	const FROM_MOVE_DIR: Dictionary[Vector2i, int] = {
