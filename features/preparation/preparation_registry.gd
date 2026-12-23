@@ -5,6 +5,7 @@ class_name PreparationRegistry
 @export var encounter_registry: EncounterRegistry
 @export var wave_registry: WaveRegistry
 @export var enemy_registry: EnemyRegistry
+@export var skill_registry: SkillRegistry
 
 static var current: PreparationRegistry
 
@@ -19,9 +20,13 @@ func init() -> void:
 	encounter_registry.init()
 	wave_registry.init()
 	enemy_registry.init()
+	skill_registry.init()
 
 func get_encounter_data(encounter_type: StringName) -> EncounterData:
 	return encounter_registry.get_data(encounter_type)
+
+func get_skill_data(skill_type: StringName) -> SkillData:
+	return skill_registry.get_data(skill_type)
 
 func get_encounter_view_data(encounter_data: EncounterData) -> EncounterViewData:
 	var wave_view_data_arr: Array[WaveViewData] = []
