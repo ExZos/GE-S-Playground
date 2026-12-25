@@ -15,8 +15,6 @@ var player_data: PlayerData:
 var projectile_requests: DenseFixedArray
 
 func _validate_property(property: Dictionary) -> void:
-	super(property)
-	
 	if property.name == "character_data":
 		property.hint = PROPERTY_HINT_RESOURCE_TYPE
 		property.hint_string = "PlayerData"

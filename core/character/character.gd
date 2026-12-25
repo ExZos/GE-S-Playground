@@ -6,9 +6,6 @@ class_name Character
 @export var collision_shape: SGCollisionShape2D
 @export var skill_manager: SkillManager
 
-@export var attack_type: StringName
-@export var skill_types: Array[StringName]
-
 const IS_DAMAGEABLE: bool = true
 const CHARACTER_MODIFIERS_POOL_SIZE: int = 5
 
@@ -62,17 +59,6 @@ var _last_atk_input: int = 0
 var _character_modifiers: SparseFixedArray
 var _character_modifiers_is_dirty: bool = false
 
-func _validate_property(property: Dictionary) -> void:
-	var skill_type_hint: String = ",".join(RegistryKeys.Skills.LIST)
-	
-	if property.name == "attack_type":
-		property.hint = PROPERTY_HINT_ENUM
-		property.hint_string = skill_type_hint
-		
-	if property.name == "skill_types":
-		property.hint = PROPERTY_HINT_ARRAY_TYPE
-		property.hint_string = "%d/%d:%s" % [TYPE_STRING_NAME, PROPERTY_HINT_ENUM, skill_type_hint]
-
 func init(data: CharacterData) -> void:
 	character_data = data
 	
@@ -103,7 +89,7 @@ func init(data: CharacterData) -> void:
 	
 	_character_modifiers = SparseFixedArray.new(CHARACTER_MODIFIERS_POOL_SIZE, TYPE_OBJECT, CharacterModifier)
 	
-	skill_manager.init(self, attack_type, skill_types)
+	skill_manager.init(self, data.attack_type, data.skill_types)
 
 func reset() -> void:
 	# TODO: reset dimensions

@@ -24,6 +24,9 @@ var is_paused: bool
 func init(data: Dictionary) -> void:
 	if data.get("encounter_data") != null:
 		encounter_data = data["encounter_data"]
+		
+	if data.get("player_data") != null:
+		player_data = data["player_data"]
 	
 	GameplayEventBus.current.register_gameplay_screen(self)
 	GameplayRegistry.current.init()
@@ -66,12 +69,14 @@ func _physics_process(_delta: float) -> void:
 	if just_pressed_mask & InputConstants.Bit.GO_TO_SKILL_SELECT:
 		EventBus.screen_change_requested.emit(RegistryKeys.Screens.PREPARATION_SCREEN, {
 			"current_tab": PreparationScreen.Tab.SKILL_SELECT,
-			"encounter_data": encounter_data
+			"encounter_data": encounter_data,
+			"player_data": player_data
 		})
 	elif just_pressed_mask & InputConstants.Bit.GO_TO_LEVEL_SELECT:
 		EventBus.screen_change_requested.emit(RegistryKeys.Screens.PREPARATION_SCREEN, {
 			"current_tab": PreparationScreen.Tab.LEVEL_SELECT,
-			"encounter_data": encounter_data
+			"encounter_data": encounter_data,
+			"player_data": player_data
 		})
 	elif just_pressed_mask & InputConstants.Bit.GO_TO_MAIN_MENU:
 		EventBus.screen_change_requested.emit(RegistryKeys.Screens.MAIN_MENU_SCREEN)

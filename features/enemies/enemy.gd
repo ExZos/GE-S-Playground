@@ -25,8 +25,6 @@ var fp_attack_ticks: int
 var type: StringName # Key for determining which pool it belongs to
 
 func _validate_property(property: Dictionary) -> void:
-	super(property)
-	
 	if property.name == "character_data":
 		property.hint = PROPERTY_HINT_RESOURCE_TYPE
 		property.hint_string = "EnemyData"

@@ -1,5 +1,5 @@
-# TODO: lazy load cards depending on current tab
-# TODO: rename encounter_summary to encounter_card
+# TODO: input display on selected skills
+# TODO: drag and drop swapping of skill order
 # TODO: consider replacing encounter_summary with encounter_summaries
 # TODO: consider making Registries store String path params (with a getter) instead of a PackedScene
 # TODO: eventually include ArenaData too
@@ -28,59 +28,31 @@ enum Tab {
 
 @export var encounter_card_scene: PackedScene
 @export var skill_card_scene: PackedScene
+@export var player_data: PlayerData
 
 var _current_tab: Tab: set = _set_current_tab
 var _encounter_card_group: ButtonGroup
 var _selected_encounter_data: EncounterData: set = _set_selected_encounter_data
-var _selected_skill_data_arr: Array[SkillData]
+var _current_player_data: PlayerData
 
 func init(data: Dictionary) -> void:
+	PreparationRegistry.current.init()
+	
 	if data.get("encounter_data") != null:
 		_selected_encounter_data = data["encounter_data"]
 	
-	if data.get("skill_data_arr") != null:
-		_selected_skill_data_arr = data["skill_data_arr"]
-	else:
-		_selected_skill_data_arr = []
+	if data.get("player_data") != null: _current_player_data = data["player_data"]
+	else: _current_player_data = player_data.duplicate(true)
 	
-	PreparationRegistry.current.init()
-	
-	main_menu_button.button_up.connect(_go_to_main_menu)
-	start_button.button_up.connect(_go_to_gameplay)
-	
-	# Load encounter_cards
-	_encounter_card_group = ButtonGroup.new()
-	for encounter_type: StringName in RegistryKeys.Encounters.LIST:
-		var encounter_data: EncounterData = PreparationRegistry.current.get_encounter_data(encounter_type)
-		if not encounter_data:
-			push_warning("%s: Encounter type '%s' not recognized" % [name, encounter_type])
-		
-		var encounter_card_node: EncounterCard = encounter_card_scene.instantiate()
-		encounter_card_container.add_child(encounter_card_node)
-		encounter_card_node.init(
-			encounter_data,
-			_set_selected_encounter_data.bind(encounter_data),
-			_encounter_card_group
-		)
-		
-		if encounter_data == _selected_encounter_data:
-			encounter_card_node.set_selected()
-	
-	# Load skill_cards
-	for skill_type: StringName in RegistryKeys.Skills.LIST:
+	for skill_type: StringName in _current_player_data.skill_types:
 		var skill_data: SkillData = PreparationRegistry.current.get_skill_data(skill_type)
 		if not skill_data:
 			push_warning("%s: Skill type '%s' not recognized" % [name, skill_type])
 		
-		var skill_card_node: SkillCard = skill_card_scene.instantiate()
-		skill_card_container.add_child(skill_card_node)
-		skill_card_node.init(
-			skill_data,
-			_add_selected_skill_data.bind(skill_data),
-			null
-		)
-		
-		# TODO: toggle if in array (coming from another screen)
+		_add_skill_card_node(skill_data)
+	
+	main_menu_button.button_up.connect(_go_to_main_menu)
+	start_button.button_up.connect(_go_to_gameplay)
 	
 	# Setup TabBar using TabContainer's tabs
 	tab_bar.clear_tabs()
@@ -113,6 +85,39 @@ func _go_to_main_menu() -> void:
 func _set_current_tab(tab: Tab) -> void:
 	_current_tab = tab
 	tab_container.current_tab = _current_tab
+	
+	if tab == Tab.LEVEL_SELECT and encounter_card_container.get_child_count() == 0:
+		# Load encounter_cards
+		_encounter_card_group = ButtonGroup.new()
+		for encounter_type: StringName in RegistryKeys.Encounters.LIST:
+			var encounter_data: EncounterData = PreparationRegistry.current.get_encounter_data(encounter_type)
+			if not encounter_data:
+				push_warning("%s: Encounter type '%s' not recognized" % [name, encounter_type])
+			
+			var encounter_card_node: EncounterCard = encounter_card_scene.instantiate()
+			encounter_card_container.add_child(encounter_card_node)
+			encounter_card_node.init(
+				encounter_data,
+				_set_selected_encounter_data.bind(encounter_data),
+				_encounter_card_group
+			)
+			
+			if encounter_data == _selected_encounter_data:
+				encounter_card_node.set_selected()
+	elif tab == Tab.SKILL_SELECT and skill_card_container.get_child_count() == 0:
+		# Load skill_cards
+		for skill_type: StringName in RegistryKeys.Skills.LIST:
+			var skill_data: SkillData = PreparationRegistry.current.get_skill_data(skill_type)
+			if not skill_data:
+				push_warning("%s: Skill type '%s' not recognized" % [name, skill_type])
+			
+			var skill_card_node: SkillCard = skill_card_scene.instantiate()
+			skill_card_container.add_child(skill_card_node)
+			skill_card_node.init(
+				skill_data,
+				_add_player_skill_type.bind(skill_data),
+				null
+			)
 
 func _set_selected_encounter_data(encounter_data: EncounterData) -> void:
 	if encounter_data == _selected_encounter_data:
@@ -130,19 +135,32 @@ func _set_selected_encounter_data(encounter_data: EncounterData) -> void:
 	
 	encounter_details.init(encounter)
 
-func _add_selected_skill_data(skill_data: SkillData) -> void:
-	if _selected_skill_data_arr.size() >= 3: # TODO: find a way to better determine this number
+func _add_player_skill_type(skill_data: SkillData) -> void:
+	if _current_player_data.skill_types.size() >= 3: # TODO: find a way to better determine this number
 		return
 	
-	_selected_skill_data_arr.append(skill_data)
+	_current_player_data.skill_types.append(skill_data.type)
 	
-	# TODO: use custom component with button_up event for removing
-	var label: Label = Label.new()
-	selected_skills_container.add_child(label)
-	label.text = skill_data.name
+	_add_skill_card_node(skill_data)
+
+func _add_skill_card_node(skill_data: SkillData) -> void:
+	var skill_card_node: SkillCard = skill_card_scene.instantiate()
+	selected_skills_container.add_child(skill_card_node)
+	skill_card_node.init(
+		skill_data,
+		_remove_skill_card_node.bind(skill_card_node),
+		null
+	)
+
+func _remove_skill_card_node(skill_card_node: SkillCard) -> void:
+	skill_card_node.queue_free()
+	
+	var skill_data_index: int = skill_card_node.get_index()
+	_current_player_data.skill_types.remove_at(skill_data_index)
 
 func _go_to_gameplay() -> void:
 	if start_button.is_hovered():
 		EventBus.screen_change_requested.emit(RegistryKeys.Screens.GAMEPLAY_SCREEN, {
-			"encounter_data": _selected_encounter_data
+			"encounter_data": _selected_encounter_data,
+			"player_data": _current_player_data
 		})

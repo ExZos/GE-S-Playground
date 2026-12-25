@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://yukn0sjylyv1" path="res://features/encounters/ui/encounter_card/encounter_card.tscn" id="2_4aynp"]
 [ext_resource type="PackedScene" uid="uid://c0qp3itim76i5" path="res://features/skills/ui/skill_card/skill_card.tscn" id="3_i8ljg"]
 [ext_resource type="Script" uid="uid://dwau8162ins3j" path="res://features/preparation/preparation_registry.gd" id="3_p6jka"]
+[ext_resource type="Resource" uid="uid://bh2f8amnbm7du" path="res://features/player/catalog/player.tres" id="4_4b1a3"]
 [ext_resource type="Resource" uid="uid://cun1k8f5n1eub" path="res://features/encounters/resource/main_encounter_registry.tres" id="4_i8ljg"]
 [ext_resource type="Resource" uid="uid://lobs8aymboyx" path="res://features/encounters/waves/resource/main_wave_registry.tres" id="5_4b1a3"]
 [ext_resource type="Resource" uid="uid://d22k4gl8dmxo1" path="res://features/enemies/resource/main_enemy_registry.tres" id="6_rd3tg"]
@@ -25,6 +26,7 @@ grow_vertical = 2
 script = ExtResource("1_p1q8t")
 encounter_card_scene = ExtResource("2_4aynp")
 skill_card_scene = ExtResource("3_i8ljg")
+player_data = ExtResource("4_4b1a3")
 
 [node name="PreparationRegistry" type="Node" parent="." unique_id=1828058919]
 script = ExtResource("3_p6jka")
