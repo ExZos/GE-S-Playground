@@ -4,6 +4,7 @@
 [ext_resource type="StyleBox" uid="uid://brkudeboq4s4h" path="res://shared/ui/styles/rounded_small.tres" id="2_evcht"]
 [ext_resource type="Texture2D" uid="uid://os3di37wf71y" path="res://shared/ui/textures/square_white.tres" id="2_f5r0g"]
 [ext_resource type="Texture2D" uid="uid://c67kbbyxxeafv" path="res://shared/ui/textures/square_border_white.tres" id="4_pnn8b"]
+[ext_resource type="Theme" uid="uid://bgkutytclqf8t" path="res://features/screens/catalog/gameplay/gameplay_screen_theme.tres" id="5_evcht"]
 
 [node name="StaminaSkillSlot" type="VBoxContainer" unique_id=1158245742]
 offset_right = 64.0
@@ -31,6 +32,7 @@ tint_over = Color(0, 0, 0, 1)
 
 [node name="Percentage" type="Label" parent="MarginContainer" unique_id=448522290]
 layout_mode = 2
+theme = ExtResource("5_evcht")
 theme_type_variation = &"SmallActionableLabel"
 horizontal_alignment = 1
 vertical_alignment = 1

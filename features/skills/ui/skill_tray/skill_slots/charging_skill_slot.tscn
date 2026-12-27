@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://c8qlsn7ks2b6p"]
 
+[ext_resource type="Theme" uid="uid://bgkutytclqf8t" path="res://features/screens/catalog/gameplay/gameplay_screen_theme.tres" id="1_7u5qt"]
 [ext_resource type="Script" uid="uid://darkllico30is" path="res://features/skills/ui/skill_tray/skill_slots/charging_skill_slot.gd" id="1_r6278"]
 [ext_resource type="StyleBox" uid="uid://brkudeboq4s4h" path="res://shared/ui/styles/rounded_small.tres" id="2_7u5qt"]
 [ext_resource type="Texture2D" uid="uid://os3di37wf71y" path="res://shared/ui/textures/square_white.tres" id="4_i17dh"]
@@ -8,6 +9,7 @@
 [node name="ChargingSkillSlot" type="VBoxContainer" unique_id=1104187296]
 offset_right = 64.0
 offset_bottom = 81.0
+theme = ExtResource("1_7u5qt")
 theme_override_constants/separation = 0
 alignment = 2
 script = ExtResource("1_r6278")

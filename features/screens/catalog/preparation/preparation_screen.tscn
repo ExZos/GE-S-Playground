@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://dwau8162ins3j" path="res://features/preparation/preparation_registry.gd" id="3_p6jka"]
 [ext_resource type="Resource" uid="uid://bh2f8amnbm7du" path="res://features/player/catalog/player.tres" id="4_4b1a3"]
 [ext_resource type="Resource" uid="uid://cun1k8f5n1eub" path="res://features/encounters/resource/main_encounter_registry.tres" id="4_i8ljg"]
+[ext_resource type="PackedScene" uid="uid://kgj2sgsgb355" path="res://features/skills/ui/skill_slot_preview/skill_slot_preview.tscn" id="4_rd3tg"]
 [ext_resource type="Resource" uid="uid://lobs8aymboyx" path="res://features/encounters/waves/resource/main_wave_registry.tres" id="5_4b1a3"]
 [ext_resource type="Resource" uid="uid://d22k4gl8dmxo1" path="res://features/enemies/resource/main_enemy_registry.tres" id="6_rd3tg"]
 [ext_resource type="Resource" uid="uid://dqopbcpjavjob" path="res://features/skills/resources/main_skill_registry.tres" id="7_4aynp"]
@@ -26,6 +27,7 @@ grow_vertical = 2
 script = ExtResource("1_p1q8t")
 encounter_card_scene = ExtResource("2_4aynp")
 skill_card_scene = ExtResource("3_i8ljg")
+skill_slot_preview_scene = ExtResource("4_rd3tg")
 player_data = ExtResource("4_4b1a3")
 
 [node name="PreparationRegistry" type="Node" parent="." unique_id=1828058919]
@@ -65,14 +67,14 @@ size_flags_vertical = 3
 theme_override_styles/panel = SubResource("StyleBoxEmpty_u64ci")
 current_tab = 0
 tabs_visible = false
-tab_0/title = "Level"
+tab_0/title = "Levels"
 tab_1/title = "Skills"
 
 [node name="LevelSelect" type="HBoxContainer" parent="VBoxContainer/TabContainer" unique_id=1087152001]
 layout_mode = 2
 size_flags_vertical = 3
 metadata/_tab_index = 0
-metadata/_tab_name = "Level"
+metadata/_tab_name = "Levels"
 
 [node name="EncounterCardScroll" type="ScrollContainer" parent="VBoxContainer/TabContainer/LevelSelect" unique_id=1694559100]
 layout_mode = 2
@@ -126,6 +128,7 @@ size_flags_horizontal = 0
 size_flags_vertical = 1
 text = "Select a level"
 label_settings = SubResource("LabelSettings_bjtmw")
+vertical_alignment = 1
 
 [node name="SelectedSkillsContainer" type="HBoxContainer" parent="VBoxContainer/Footer" unique_id=584410723]
 layout_mode = 2

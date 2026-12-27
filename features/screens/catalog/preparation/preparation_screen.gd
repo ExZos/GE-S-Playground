@@ -1,4 +1,6 @@
-# TODO: input display on selected skills
+# TODO: make selected skills go to skills tab when in levels tab
+# TODO: make containers manage themselves
+# TODO: consider sparse skill type array instead of linear (allows more easily assigned skills to keys)
 # TODO: drag and drop swapping of skill order
 # TODO: consider replacing encounter_summary with encounter_summaries
 # TODO: consider making Registries store String path params (with a getter) instead of a PackedScene
@@ -28,6 +30,7 @@ enum Tab {
 
 @export var encounter_card_scene: PackedScene
 @export var skill_card_scene: PackedScene
+@export var skill_slot_preview_scene: PackedScene
 @export var player_data: PlayerData
 
 var _current_tab: Tab: set = _set_current_tab
@@ -49,7 +52,7 @@ func init(data: Dictionary) -> void:
 		if not skill_data:
 			push_warning("%s: Skill type '%s' not recognized" % [name, skill_type])
 		
-		_add_skill_card_node(skill_data)
+		_add_skill_slot_preview_node(skill_data)
 	
 	main_menu_button.button_up.connect(_go_to_main_menu)
 	start_button.button_up.connect(_go_to_gameplay)
@@ -141,22 +144,28 @@ func _add_player_skill_type(skill_data: SkillData) -> void:
 	
 	_current_player_data.skill_types.append(skill_data.type)
 	
-	_add_skill_card_node(skill_data)
+	_add_skill_slot_preview_node(skill_data)
 
-func _add_skill_card_node(skill_data: SkillData) -> void:
-	var skill_card_node: SkillCard = skill_card_scene.instantiate()
-	selected_skills_container.add_child(skill_card_node)
-	skill_card_node.init(
+func _add_skill_slot_preview_node(skill_data: SkillData) -> void:
+	var skill_slot_preview_node: SkillSlotPreview = skill_slot_preview_scene.instantiate()
+	selected_skills_container.add_child(skill_slot_preview_node)
+	
+	skill_slot_preview_node.init(
 		skill_data,
-		_remove_skill_card_node.bind(skill_card_node),
+		InputDisplayUtils.get_key_text_from_skill_index(name, selected_skills_container.get_child_count() - 1),
+		_remove_skill_slot_preview_node.bind(skill_slot_preview_node),
 		null
 	)
 
-func _remove_skill_card_node(skill_card_node: SkillCard) -> void:
-	skill_card_node.queue_free()
+func _remove_skill_slot_preview_node(skill_slot_preview_node: SkillSlotPreview) -> void:
+	skill_slot_preview_node.queue_free()
 	
-	var skill_data_index: int = skill_card_node.get_index()
+	var skill_data_index: int = skill_slot_preview_node.get_index()
 	_current_player_data.skill_types.remove_at(skill_data_index)
+	
+	for i in range(skill_data_index, selected_skills_container.get_child_count()):
+		var current_skill_slot_preview_node: SkillSlotPreview = selected_skills_container.get_child(i)
+		current_skill_slot_preview_node.set_key(InputDisplayUtils.get_key_text_from_skill_index(name, i - 1))
 
 func _go_to_gameplay() -> void:
 	if start_button.is_hovered():

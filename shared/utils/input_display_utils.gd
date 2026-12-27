@@ -18,3 +18,6 @@ static func get_key_text(debug_name: String, key_bit: int) -> String:
 		return "?"
 	
 	return events[0].as_text_physical_keycode()
+
+static func get_key_text_from_skill_index(debug_name: String, skill_index: int) -> String:
+	return get_key_text(debug_name, InputConstants.BitList.SKILLS[skill_index])

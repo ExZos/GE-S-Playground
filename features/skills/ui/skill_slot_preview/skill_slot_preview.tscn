@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://kgj2sgsgb355"]
+
+[ext_resource type="Theme" uid="uid://bgkutytclqf8t" path="res://features/screens/catalog/gameplay/gameplay_screen_theme.tres" id="1_jjm2v"]
+[ext_resource type="Script" uid="uid://fk1hv6k3eikw" path="res://features/skills/ui/skill_slot_preview/skill_slot_preview.gd" id="1_l8pyc"]
+
+[node name="SkillSlotPreview" type="VBoxContainer" unique_id=1087674393]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_jjm2v")
+script = ExtResource("1_l8pyc")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=791520781]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Button" type="Button" parent="MarginContainer" unique_id=1070016987]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer" unique_id=194731475]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_right = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/MarginContainer" unique_id=680490811]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Name" type="Label" parent="MarginContainer/MarginContainer/HBoxContainer" unique_id=517091044]
+layout_mode = 2
+
+[node name="Key" type="Label" parent="." unique_id=1595842113]
+layout_mode = 2
+theme_type_variation = &"SmallActionableLabel"
+horizontal_alignment = 1
+vertical_alignment = 1
