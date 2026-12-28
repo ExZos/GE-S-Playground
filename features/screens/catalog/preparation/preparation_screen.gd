@@ -1,5 +1,4 @@
 # TODO: make selected skills go to skills tab when in levels tab
-# TODO: make containers manage themselves
 # TODO: consider sparse skill type array instead of linear (allows more easily assigned skills to keys)
 # TODO: drag and drop swapping of skill order
 # TODO: consider replacing encounter_summary with encounter_summaries
@@ -19,7 +18,7 @@ enum Tab {
 @onready var tab_bar: TabBar = $VBoxContainer/Header/TabBar
 @onready var tab_container: TabContainer = $VBoxContainer/TabContainer
 @onready var selected_encounter_label: Label = $VBoxContainer/Footer/SelectedEncounter
-@onready var selected_skills_container: HBoxContainer = $VBoxContainer/Footer/SelectedSkillsContainer
+@onready var skill_tray_preview: SkillTrayPreview = $VBoxContainer/Footer/SkillTrayPreview
 @onready var start_button: Button = $VBoxContainer/Footer/StartButton
 
 @onready var encounter_card_container: VBoxContainer = $VBoxContainer/TabContainer/LevelSelect/EncounterCardScroll/EncounterCardContainer
@@ -30,7 +29,6 @@ enum Tab {
 
 @export var encounter_card_scene: PackedScene
 @export var skill_card_scene: PackedScene
-@export var skill_slot_preview_scene: PackedScene
 @export var player_data: PlayerData
 
 var _current_tab: Tab: set = _set_current_tab
@@ -52,7 +50,7 @@ func init(data: Dictionary) -> void:
 		if not skill_data:
 			push_warning("%s: Skill type '%s' not recognized" % [name, skill_type])
 		
-		_add_skill_slot_preview_node(skill_data)
+		skill_tray_preview.add_skill_slot_preview(skill_data, null)
 	
 	main_menu_button.button_up.connect(_go_to_main_menu)
 	start_button.button_up.connect(_go_to_gameplay)
@@ -70,16 +68,9 @@ func init(data: Dictionary) -> void:
 	
 	tab_bar.current_tab = _current_tab
 	tab_bar.tab_changed.connect(_set_current_tab)
-
-func _exit_tree() -> void:
-	if main_menu_button.button_up.is_connected(_go_to_main_menu):
-		main_menu_button.button_up.disconnect(_go_to_main_menu)
 	
-	if tab_bar.tab_changed.is_connected(_set_current_tab):
-		tab_bar.tab_changed.disconnect(_set_current_tab)
-	
-	if start_button.button_up.is_connected(_go_to_gameplay):
-		start_button.button_up.disconnect(_go_to_gameplay)
+	skill_tray_preview.skill_added.connect(_add_selected_skill_type)
+	skill_tray_preview.skill_removed.connect(_remove_skill_type_by_index)
 
 func _go_to_main_menu() -> void:
 	if main_menu_button.is_hovered():
@@ -97,16 +88,17 @@ func _set_current_tab(tab: Tab) -> void:
 			if not encounter_data:
 				push_warning("%s: Encounter type '%s' not recognized" % [name, encounter_type])
 			
-			var encounter_card_node: EncounterCard = encounter_card_scene.instantiate()
-			encounter_card_container.add_child(encounter_card_node)
-			encounter_card_node.init(
+			var encounter_card: EncounterCard = encounter_card_scene.instantiate()
+			encounter_card_container.add_child(encounter_card)
+			encounter_card.init(
 				encounter_data,
-				_set_selected_encounter_data.bind(encounter_data),
 				_encounter_card_group
 			)
 			
+			encounter_card.selected.connect(_set_selected_encounter_data.bind(encounter_data))
+			
 			if encounter_data == _selected_encounter_data:
-				encounter_card_node.set_selected()
+				encounter_card.set_pressed(true)
 	elif tab == Tab.SKILL_SELECT and skill_card_container.get_child_count() == 0:
 		# Load skill_cards
 		for skill_type: StringName in RegistryKeys.Skills.LIST:
@@ -114,13 +106,14 @@ func _set_current_tab(tab: Tab) -> void:
 			if not skill_data:
 				push_warning("%s: Skill type '%s' not recognized" % [name, skill_type])
 			
-			var skill_card_node: SkillCard = skill_card_scene.instantiate()
-			skill_card_container.add_child(skill_card_node)
-			skill_card_node.init(
+			var skill_card: SkillCard = skill_card_scene.instantiate()
+			skill_card_container.add_child(skill_card)
+			skill_card.init(
 				skill_data,
-				_add_player_skill_type.bind(skill_data),
 				null
 			)
+			
+			skill_card.selected.connect(_add_selected_skill_slot_preview.bind(skill_data))
 
 func _set_selected_encounter_data(encounter_data: EncounterData) -> void:
 	if encounter_data == _selected_encounter_data:
@@ -138,34 +131,14 @@ func _set_selected_encounter_data(encounter_data: EncounterData) -> void:
 	
 	encounter_details.init(encounter)
 
-func _add_player_skill_type(skill_data: SkillData) -> void:
-	if _current_player_data.skill_types.size() >= 3: # TODO: find a way to better determine this number
-		return
-	
+func _add_selected_skill_slot_preview(skill_data: SkillData) -> void:
+	skill_tray_preview.add_skill_slot_preview(skill_data, null)
+
+func _add_selected_skill_type(skill_data: SkillData) -> void:
 	_current_player_data.skill_types.append(skill_data.type)
-	
-	_add_skill_slot_preview_node(skill_data)
 
-func _add_skill_slot_preview_node(skill_data: SkillData) -> void:
-	var skill_slot_preview_node: SkillSlotPreview = skill_slot_preview_scene.instantiate()
-	selected_skills_container.add_child(skill_slot_preview_node)
-	
-	skill_slot_preview_node.init(
-		skill_data,
-		InputDisplayUtils.get_key_text_from_skill_index(name, selected_skills_container.get_child_count() - 1),
-		_remove_skill_slot_preview_node.bind(skill_slot_preview_node),
-		null
-	)
-
-func _remove_skill_slot_preview_node(skill_slot_preview_node: SkillSlotPreview) -> void:
-	skill_slot_preview_node.queue_free()
-	
-	var skill_data_index: int = skill_slot_preview_node.get_index()
-	_current_player_data.skill_types.remove_at(skill_data_index)
-	
-	for i in range(skill_data_index, selected_skills_container.get_child_count()):
-		var current_skill_slot_preview_node: SkillSlotPreview = selected_skills_container.get_child(i)
-		current_skill_slot_preview_node.set_key(InputDisplayUtils.get_key_text_from_skill_index(name, i - 1))
+func _remove_skill_type_by_index(index: int) -> void:
+	_current_player_data.skill_types.remove_at(index)
 
 func _go_to_gameplay() -> void:
 	if start_button.is_hovered():

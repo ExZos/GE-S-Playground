@@ -6,11 +6,11 @@
 [ext_resource type="Script" uid="uid://dwau8162ins3j" path="res://features/preparation/preparation_registry.gd" id="3_p6jka"]
 [ext_resource type="Resource" uid="uid://bh2f8amnbm7du" path="res://features/player/catalog/player.tres" id="4_4b1a3"]
 [ext_resource type="Resource" uid="uid://cun1k8f5n1eub" path="res://features/encounters/resource/main_encounter_registry.tres" id="4_i8ljg"]
-[ext_resource type="PackedScene" uid="uid://kgj2sgsgb355" path="res://features/skills/ui/skill_slot_preview/skill_slot_preview.tscn" id="4_rd3tg"]
 [ext_resource type="Resource" uid="uid://lobs8aymboyx" path="res://features/encounters/waves/resource/main_wave_registry.tres" id="5_4b1a3"]
 [ext_resource type="Resource" uid="uid://d22k4gl8dmxo1" path="res://features/enemies/resource/main_enemy_registry.tres" id="6_rd3tg"]
 [ext_resource type="Resource" uid="uid://dqopbcpjavjob" path="res://features/skills/resources/main_skill_registry.tres" id="7_4aynp"]
 [ext_resource type="PackedScene" uid="uid://b8qnju0mgs0g" path="res://features/encounters/ui/encounter_details/encounter_details.tscn" id="7_qyu61"]
+[ext_resource type="PackedScene" uid="uid://bpu32qpto2vju" path="res://features/skills/ui/skill_tray_preview/skill_tray_preview.tscn" id="12_rd3tg"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_u64ci"]
 
@@ -27,7 +27,6 @@ grow_vertical = 2
 script = ExtResource("1_p1q8t")
 encounter_card_scene = ExtResource("2_4aynp")
 skill_card_scene = ExtResource("3_i8ljg")
-skill_slot_preview_scene = ExtResource("4_rd3tg")
 player_data = ExtResource("4_4b1a3")
 
 [node name="PreparationRegistry" type="Node" parent="." unique_id=1828058919]
@@ -130,7 +129,7 @@ text = "Select a level"
 label_settings = SubResource("LabelSettings_bjtmw")
 vertical_alignment = 1
 
-[node name="SelectedSkillsContainer" type="HBoxContainer" parent="VBoxContainer/Footer" unique_id=584410723]
+[node name="SkillTrayPreview" parent="VBoxContainer/Footer" unique_id=266879133 instance=ExtResource("12_rd3tg")]
 layout_mode = 2
 size_flags_horizontal = 4
 

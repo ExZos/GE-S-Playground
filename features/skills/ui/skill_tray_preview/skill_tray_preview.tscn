@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bpu32qpto2vju"]
+
+[ext_resource type="Script" uid="uid://bcce6v4t4oukb" path="res://features/skills/ui/skill_tray_preview/skill_tray_preview.gd" id="1_c5biq"]
+[ext_resource type="PackedScene" uid="uid://kgj2sgsgb355" path="res://features/skills/ui/skill_tray_preview/skill_slot_preview/skill_slot_preview.tscn" id="2_np14o"]
+
+[node name="SkillTrayPreview" type="HBoxContainer" unique_id=266879133]
+script = ExtResource("1_c5biq")
+skill_slot_preview_scene = ExtResource("2_np14o")

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://kgj2sgsgb355"]
 
 [ext_resource type="Theme" uid="uid://bgkutytclqf8t" path="res://features/screens/catalog/gameplay/gameplay_screen_theme.tres" id="1_jjm2v"]
-[ext_resource type="Script" uid="uid://fk1hv6k3eikw" path="res://features/skills/ui/skill_slot_preview/skill_slot_preview.gd" id="1_l8pyc"]
+[ext_resource type="Script" uid="uid://fk1hv6k3eikw" path="res://features/skills/ui/skill_tray_preview/skill_slot_preview/skill_slot_preview.gd" id="1_l8pyc"]
 
 [node name="SkillSlotPreview" type="VBoxContainer" unique_id=1087674393]
 anchors_preset = 15
