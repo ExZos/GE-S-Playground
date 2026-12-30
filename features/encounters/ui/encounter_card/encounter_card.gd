@@ -11,10 +11,6 @@ signal selected()
 func _ready() -> void:
 	button.button_up.connect(_button_up)
 
-func _exit_tree() -> void:
-	if button.button_up.is_connected(_button_up):
-		button.button_up.disconnect(_button_up)
-
 func init(encounter_data: EncounterData, button_group: ButtonGroup) -> void:
 	name_label.text = encounter_data.name
 	wave_count_label.text = "(x%d)" % encounter_data.waves.size()

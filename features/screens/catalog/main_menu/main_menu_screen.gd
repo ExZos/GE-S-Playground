@@ -13,16 +13,6 @@ func _ready() -> void:
 	
 	confirmation_modal.init(EventBus.exit_game_requested.emit)
 
-func _exit_tree() -> void:
-	if play_button.button_up.is_connected(_go_to_level_select):
-		play_button.button_up.disconnect(_go_to_level_select)
-	
-	if settings_button.button_up.is_connected(_go_to_settings):
-		settings_button.button_up.disconnect(_go_to_settings)
-	
-	if exit_button.button_up.is_connected(_exit_game):
-		exit_button.button_up.disconnect(_exit_game)
-
 func _go_to_level_select() -> void:
 	if play_button.is_hovered():
 		EventBus.screen_change_requested.emit(RegistryKeys.Screens.PREPARATION_SCREEN)

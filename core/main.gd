@@ -12,13 +12,6 @@ func _ready() -> void:
 	MainRegistry.init()
 	
 	_load_screen(INITIAL_SCREEN)
-
-func _exit_tree() -> void:
-	if EventBus.screen_change_requested.is_connected(_change_screen):
-		EventBus.screen_change_requested.disconnect(_change_screen)
-	
-	if EventBus.exit_game_requested.is_connected(_exit_game):
-		EventBus.exit_game_requested.disconnect(_exit_game)
 		
 func _load_screen(type: String, data: Dictionary = {}) -> void:
 	var screen_scene: PackedScene = MainRegistry.get_screen_scene(type)

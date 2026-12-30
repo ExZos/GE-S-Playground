@@ -34,16 +34,6 @@ func _ready() -> void:
 	cancel_button.custom_minimum_size = max_button_size
 	confirm_button.custom_minimum_size = max_button_size
 
-func _exit_tree() -> void:
-	if overlay.gui_input.is_connected(_on_overlay_gui_input):
-		overlay.gui_input.disconnect(_on_overlay_gui_input)
-	
-	if cancel_button.button_up.is_connected(_cancel):
-		cancel_button.button_up.disconnect(_cancel)
-	
-	if confirm_button.button_up.is_connected(_confirm):
-		confirm_button.button_up.disconnect(_confirm)
-
 func init(_confirm_callback: Callable) -> void:
 	confirm_callback = _confirm_callback
 

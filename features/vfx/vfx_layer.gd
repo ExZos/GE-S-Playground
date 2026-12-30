@@ -40,13 +40,6 @@ func _process(_delta: float) -> void:
 		
 		_vfx_events.clear_data()
 
-func _exit_tree() -> void:
-	if GameplayEventBus.current.vfx_requested.is_connected(_on_vfx_requested):
-		GameplayEventBus.current.vfx_requested.disconnect(_on_vfx_requested)
-	
-	if GameplayEventBus.current.vfx_batch_requested.is_connected(_on_vfx_batch_requested):
-		GameplayEventBus.current.vfx_batch_requested.disconnect(_on_vfx_batch_requested)
-
 func get_vfx(type: StringName) -> OneShotParticle:
 	var pool: SparsePassiveFixedArray = _vfx_pools[type]
 	

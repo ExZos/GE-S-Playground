@@ -15,19 +15,6 @@ var is_paused: bool:
 	get:
 		return visible
 
-func _exit_tree() -> void:
-	if resume_button.button_up.is_connected(_unpause):
-		resume_button.button_up.disconnect(_unpause)
-	
-	if skill_select_button.button_up.is_connected(_go_to_skill_select):
-		skill_select_button.button_up.disconnect(_go_to_skill_select)
-	
-	if level_select_button.button_up.is_connected(_go_to_level_select):
-		level_select_button.button_up.disconnect(_go_to_level_select)
-	
-	if main_menu_button.button_up.is_connected(_go_to_main_menu):
-		main_menu_button.button_up.disconnect(_go_to_main_menu)
-
 func init(_is_paused) -> void:
 	is_paused = _is_paused
 	
