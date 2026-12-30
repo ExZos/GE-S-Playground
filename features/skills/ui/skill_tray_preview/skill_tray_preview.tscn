@@ -3,6 +3,28 @@
 [ext_resource type="Script" uid="uid://bcce6v4t4oukb" path="res://features/skills/ui/skill_tray_preview/skill_tray_preview.gd" id="1_c5biq"]
 [ext_resource type="PackedScene" uid="uid://kgj2sgsgb355" path="res://features/skills/ui/skill_tray_preview/skill_slot_preview/skill_slot_preview.tscn" id="2_np14o"]
 
-[node name="SkillTrayPreview" type="HBoxContainer" unique_id=266879133]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_c5biq"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_np14o"]
+bg_color = Color(1, 1, 1, 0.39215687)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c5biq"]
+bg_color = Color(1, 1, 1, 0.19607843)
+
+[node name="SkillTrayPreview" type="MarginContainer" unique_id=1652126304]
+offset_right = 12.0
+offset_bottom = 8.0
 script = ExtResource("1_c5biq")
 skill_slot_preview_scene = ExtResource("2_np14o")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=16489770]
+layout_mode = 2
+
+[node name="PreviewContainer" type="HBoxContainer" parent="MarginContainer" unique_id=174112366]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="." unique_id=537515864]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_c5biq")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_np14o")
+theme_override_styles/hover = SubResource("StyleBoxFlat_c5biq")

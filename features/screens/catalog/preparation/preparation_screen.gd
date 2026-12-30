@@ -1,4 +1,3 @@
-# TODO: make selected skills go to skills tab when in levels tab
 # TODO: consider sparse skill type array instead of linear (allows more easily assigned skills to keys)
 # TODO: drag and drop swapping of skill order
 # TODO: consider replacing encounter_summary with encounter_summaries
@@ -69,6 +68,7 @@ func init(data: Dictionary) -> void:
 	tab_bar.current_tab = _current_tab
 	tab_bar.tab_changed.connect(_set_current_tab)
 	
+	skill_tray_preview.button_up.connect(func(): tab_bar.current_tab = Tab.SKILL_SELECT)
 	skill_tray_preview.skill_added.connect(_add_selected_skill_type)
 	skill_tray_preview.skill_removed.connect(_remove_skill_type_by_index)
 
@@ -80,7 +80,12 @@ func _set_current_tab(tab: Tab) -> void:
 	_current_tab = tab
 	tab_container.current_tab = _current_tab
 	
-	if tab == Tab.LEVEL_SELECT and encounter_card_container.get_child_count() == 0:
+	if tab == Tab.LEVEL_SELECT:
+		skill_tray_preview.set_show_button(true)
+		
+		if encounter_card_container.get_child_count() != 0:
+			return
+		
 		# Load encounter_cards
 		_encounter_card_group = ButtonGroup.new()
 		for encounter_type: StringName in RegistryKeys.Encounters.LIST:
@@ -99,7 +104,12 @@ func _set_current_tab(tab: Tab) -> void:
 			
 			if encounter_data == _selected_encounter_data:
 				encounter_card.set_pressed(true)
-	elif tab == Tab.SKILL_SELECT and skill_card_container.get_child_count() == 0:
+	elif tab == Tab.SKILL_SELECT:
+		skill_tray_preview.set_show_button(false)
+		
+		if skill_card_container.get_child_count() != 0:
+			return
+		
 		# Load skill_cards
 		for skill_type: StringName in RegistryKeys.Skills.LIST:
 			var skill_data: SkillData = PreparationRegistry.current.get_skill_data(skill_type)
