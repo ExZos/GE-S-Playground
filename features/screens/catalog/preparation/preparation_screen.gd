@@ -1,4 +1,3 @@
-# TODO: consider sparse skill type array instead of linear (allows more easily assigned skills to keys)
 # TODO: drag and drop swapping of skill order
 # TODO: consider replacing encounter_summary with encounter_summaries
 # TODO: consider making Registries store String path params (with a getter) instead of a PackedScene
@@ -31,8 +30,10 @@ enum Tab {
 @export var player_data: PlayerData
 
 var _current_tab: Tab: set = _set_current_tab
+
 var _encounter_card_group: ButtonGroup
 var _selected_encounter_data: EncounterData: set = _set_selected_encounter_data
+
 var _current_player_data: PlayerData
 
 func init(data: Dictionary) -> void:
@@ -44,12 +45,17 @@ func init(data: Dictionary) -> void:
 	if data.get("player_data") != null: _current_player_data = data["player_data"]
 	else: _current_player_data = player_data.duplicate(true)
 	
-	for skill_type: StringName in _current_player_data.skill_types:
+	var skill_data_dict: Dictionary[int, SkillData] = {}
+	for i: int in _current_player_data.skill_types:
+		var skill_type: StringName = _current_player_data.skill_types[i]
+		
 		var skill_data: SkillData = PreparationRegistry.current.get_skill_data(skill_type)
 		if not skill_data:
 			push_warning("%s: Skill type '%s' not recognized" % [name, skill_type])
 		
-		skill_tray_preview.add_skill_slot_preview(skill_data, null)
+		skill_data_dict[i] = skill_data
+		
+	skill_tray_preview.init(skill_data_dict)
 	
 	main_menu_button.button_up.connect(_go_to_main_menu)
 	start_button.button_up.connect(_go_to_gameplay)
@@ -69,8 +75,8 @@ func init(data: Dictionary) -> void:
 	tab_bar.tab_changed.connect(_set_current_tab)
 	
 	skill_tray_preview.button_up.connect(func(): tab_bar.current_tab = Tab.SKILL_SELECT)
-	skill_tray_preview.skill_added.connect(_add_selected_skill_type)
-	skill_tray_preview.skill_removed.connect(_remove_skill_type_by_index)
+	skill_tray_preview.skill_set.connect(_set_selected_skill_type)
+	skill_tray_preview.skill_unset.connect(_unset_skill_type_at_index)
 
 func _go_to_main_menu() -> void:
 	if main_menu_button.is_hovered():
@@ -123,7 +129,7 @@ func _set_current_tab(tab: Tab) -> void:
 				null
 			)
 			
-			skill_card.selected.connect(_add_selected_skill_slot_preview.bind(skill_data))
+			skill_card.selected.connect(_set_selected_skill_slot_preview.bind(skill_data))
 
 func _set_selected_encounter_data(encounter_data: EncounterData) -> void:
 	if encounter_data == _selected_encounter_data:
@@ -141,16 +147,18 @@ func _set_selected_encounter_data(encounter_data: EncounterData) -> void:
 	
 	encounter_details.init(encounter)
 
-func _add_selected_skill_slot_preview(skill_data: SkillData) -> void:
-	skill_tray_preview.add_skill_slot_preview(skill_data, null)
+func _set_selected_skill_slot_preview(skill_data: SkillData) -> void:
+	skill_tray_preview.set_selected_skill_slot_preview(skill_data)
 
-func _add_selected_skill_type(skill_data: SkillData) -> void:
-	_current_player_data.skill_types.append(skill_data.type)
+func _set_selected_skill_type(index: int, skill_data: SkillData) -> void:
+	_current_player_data.skill_types[index] = skill_data.type
 
-func _remove_skill_type_by_index(index: int) -> void:
-	_current_player_data.skill_types.remove_at(index)
+func _unset_skill_type_at_index(index: int) -> void:
+	_current_player_data.skill_types.erase(index)
 
 func _go_to_gameplay() -> void:
+	_current_player_data.skill_types.sort()
+	
 	if start_button.is_hovered():
 		EventBus.screen_change_requested.emit(RegistryKeys.Screens.GAMEPLAY_SCREEN, {
 			"encounter_data": _selected_encounter_data,

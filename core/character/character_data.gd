@@ -28,7 +28,7 @@ class_name CharacterData
 		fp_base_speed = SGFixed.from_int(value)
 
 @export var attack_type: StringName
-@export var skill_types: Array[StringName]
+@export var skill_types: Dictionary[int, StringName]
 
 var fp_half_width: int
 var fp_half_height: int
@@ -46,5 +46,10 @@ func _validate_property(property: Dictionary) -> void:
 		property.hint_string = skill_type_hint
 		
 	if property.name == "skill_types":
-		property.hint = PROPERTY_HINT_ARRAY_TYPE
-		property.hint_string = "%d/%d:%s" % [TYPE_STRING_NAME, PROPERTY_HINT_ENUM, skill_type_hint]
+		property.hint = PROPERTY_HINT_DICTIONARY_TYPE
+		property.hint_string =  "%d:;%d/%d:%s" % [
+			TYPE_INT,
+			TYPE_STRING_NAME,
+			PROPERTY_HINT_ENUM,
+			skill_type_hint
+		]

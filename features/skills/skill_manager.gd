@@ -10,7 +10,7 @@ var _skills: Array[Skill] = []
 var _last_move_input: int
 var _last_move_dir: Vector2i
 
-func init(source: Character, attack_type: StringName, skill_types: Array[StringName]) -> void:
+func init(source: Character, attack_type: StringName, skill_types: Dictionary[int, StringName]) -> void:
 	_source = source
 	
 	# Initialize basic attack
@@ -25,7 +25,7 @@ func init(source: Character, attack_type: StringName, skill_types: Array[StringN
 			push_warning("SkillManager: Skill type '%s' not recognized" % attack_type)
 	
 	# Initialize skills
-	for i in range(skill_types.size()):
+	for i: int in skill_types:
 		var skill_data: SkillData = GameplayRegistry.current.get_skill_data(skill_types[i])
 		if not skill_data:
 			push_warning("SkillManager: Skill type '%s' not recognized" % skill_types[i])

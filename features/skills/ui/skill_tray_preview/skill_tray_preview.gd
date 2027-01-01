@@ -1,10 +1,11 @@
 extends MarginContainer
 
+# TODO: set selected index to next empty, stay otherwise
 class_name SkillTrayPreview
 
 signal button_up()
-signal skill_added(skill_data: SkillData)
-signal skill_removed(index: int)
+signal skill_set(index: int, skill_data: SkillData)
+signal skill_unset(index: int)
 
 @onready var preview_container: HBoxContainer = $MarginContainer/PreviewContainer
 @onready var button: Button = $Button
@@ -18,6 +19,9 @@ signal skill_removed(index: int)
 @export var button_padding_right: int = 4
 @export var button_padding_bottom: int = 4
 
+var _skill_slot_preview_group: ButtonGroup
+var _selected_index: int
+
 func _ready() -> void:
 	button.visible = with_button
 	if button.visible:
@@ -28,47 +32,58 @@ func _ready() -> void:
 		margin_container.add_theme_constant_override("margin_bottom", button_padding_bottom)
 	
 	button.button_up.connect(_button_up)
+	
+	_selected_index = 0
 
-func add_skill_slot_preview(skill_data: SkillData, button_group: ButtonGroup) -> void:
-	if preview_container.get_child_count() >= InputConstants.BitList.SKILLS.size():
-		return
-	elif preview_container.get_child_count() > 0 and with_button:
-		button.visible = true
+func init(skill_data_dict: Dictionary[int, SkillData]) -> void:
+	_skill_slot_preview_group = ButtonGroup.new()
 	
-	var skill_slot_preview: SkillSlotPreview = skill_slot_preview_scene.instantiate()
-	preview_container.add_child(skill_slot_preview)
+	for i in range(InputConstants.BitList.SKILLS.size()):
+		var skill_slot_preview: SkillSlotPreview = skill_slot_preview_scene.instantiate()
+		preview_container.add_child(skill_slot_preview)
+		
+		var skill_data: SkillData = skill_data_dict.get(i, null)
+		skill_slot_preview.init(
+			skill_data,
+			InputDisplayUtils.get_key_text_from_skill_index(name, i),
+			_skill_slot_preview_group
+		)
+		
+		if skill_data:
+			skill_set.emit(i, skill_data_dict[i])
+		
+		skill_slot_preview.selected.connect(_skill_slot_preview_selected.bind(skill_slot_preview))
 	
-	skill_slot_preview.init(
-		skill_data,
-		InputDisplayUtils.get_key_text_from_skill_index(name, preview_container.get_child_count() - 1),
-		button_group
-	)
-	
-	skill_slot_preview.selected.connect(remove_skill_slot_preview.bind(skill_slot_preview))
-	
-	skill_added.emit(skill_data)
+	# TODO: set first empty, then first if no empty
+	set_selected_index(0)
 
-func remove_skill_slot_preview(skill_slot_preview: SkillSlotPreview) -> void:
-	if preview_container.get_child_count() == 0 and with_button:
-		button.visible = false
+func set_selected_index(index: int) -> void:
+	var skill_slot_preview: SkillSlotPreview = preview_container.get_child(index)
+	skill_slot_preview.set_pressed(true)
 	
-	var skill_data_index: int = skill_slot_preview.get_index()
+	_selected_index = index
+
+func set_selected_skill_slot_preview(skill_data: SkillData) -> void:
+	var skill_slot_preview: SkillSlotPreview = preview_container.get_child(_selected_index)
+	skill_slot_preview.set_skill_data(skill_data)
 	
-	for i in range(skill_data_index, preview_container.get_child_count()):
-		var current_skill_slot_preview: SkillSlotPreview = preview_container.get_child(i)
-		current_skill_slot_preview.set_key(InputDisplayUtils.get_key_text_from_skill_index(name, i - 1))
-	
-	skill_slot_preview.queue_free()
-	
-	skill_removed.emit(skill_data_index)
+	skill_set.emit(_selected_index, skill_data)
 
 func set_show_button(show_button: bool) -> void:
-	if show_button:
-		button.mouse_filter = Control.MOUSE_FILTER_STOP
-		button.flat = false
+	if with_button:
+		button.visible = show_button
+
+func _skill_slot_preview_selected(skill_slot_preview: SkillSlotPreview) -> void:
+	var new_selected_index: int = skill_slot_preview.get_index()
+	
+	if new_selected_index == _selected_index and not skill_slot_preview.disabled:
+		skill_slot_preview.set_skill_data(null)
+		
+		skill_unset.emit(_selected_index)
 	else:
-		button.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		button.flat = true
+		skill_slot_preview.set_pressed(true)
+		
+		_selected_index = new_selected_index
 
 func _button_up() -> void:
 	if button.is_hovered():

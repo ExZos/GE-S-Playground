@@ -2,6 +2,17 @@
 
 [ext_resource type="Theme" uid="uid://bgkutytclqf8t" path="res://features/screens/catalog/gameplay/gameplay_screen_theme.tres" id="1_jjm2v"]
 [ext_resource type="Script" uid="uid://fk1hv6k3eikw" path="res://features/skills/ui/skill_tray_preview/skill_slot_preview/skill_slot_preview.gd" id="1_l8pyc"]
+[ext_resource type="StyleBox" uid="uid://brkudeboq4s4h" path="res://shared/ui/styles/rounded_small.tres" id="3_jv7vk"]
+[ext_resource type="Texture2D" uid="uid://c67kbbyxxeafv" path="res://shared/ui/textures/square_border_white.tres" id="4_jv7vk"]
+[ext_resource type="Texture2D" uid="uid://os3di37wf71y" path="res://shared/ui/textures/square_white.tres" id="4_xosru"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jv7vk"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xosru"]
+bg_color = Color(1, 1, 1, 0.39215687)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jv7vk"]
+bg_color = Color(1, 1, 1, 0.19607843)
 
 [node name="SkillSlotPreview" type="VBoxContainer" unique_id=1087674393]
 anchors_preset = 15
@@ -16,21 +27,26 @@ script = ExtResource("1_l8pyc")
 layout_mode = 2
 mouse_filter = 2
 
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer" unique_id=34707201]
+clip_children = 1
+layout_mode = 2
+theme_override_styles/panel = ExtResource("3_jv7vk")
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="MarginContainer/PanelContainer" unique_id=1306748488]
+layout_mode = 2
+texture_under = ExtResource("4_xosru")
+texture_over = ExtResource("4_jv7vk")
+texture_progress = ExtResource("4_xosru")
+tint_under = Color(0, 0, 0, 0.29411766)
+tint_over = Color(0, 0, 0, 1)
+
 [node name="Button" type="Button" parent="MarginContainer" unique_id=1070016987]
 layout_mode = 2
-
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer" unique_id=194731475]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/margin_left = 8
-theme_override_constants/margin_right = 8
-
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/MarginContainer" unique_id=680490811]
-layout_mode = 2
-mouse_filter = 2
-
-[node name="Name" type="Label" parent="MarginContainer/MarginContainer/HBoxContainer" unique_id=517091044]
-layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_jv7vk")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_xosru")
+theme_override_styles/hover = SubResource("StyleBoxFlat_jv7vk")
+toggle_mode = true
+text = "-"
 
 [node name="Key" type="Label" parent="." unique_id=1595842113]
 layout_mode = 2
